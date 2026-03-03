@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manufacturing Facility</title>
+    <link rel="stylesheet" href="global.css">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <img src="https://pic1.imgdb.cn/item/6881f8e858cb8da5c8d57eac.png" alt="Company logo" class="logo">
+            <h1 class="company-name">Karey Clutch</h1>
+        </div>
+
+        <div class="header-right">
+            <!-- Language selector -->
+            <div class="language-selector">
+                <div class="language-toggle">
+                    <svg class="language-icon" viewBox="0 0 24 24">
+                        <path d="M12.87,15.07L10.33,12.56L10.36,12.53C12.1,10.59 13.34,8.36 14.07,6H17V4H10V2H8V4H1V6H12.17C11.5,7.92 10.44,9.75 9,11.35C8.07,10.32 7.3,9.19 6.69,8H4.69C5.42,9.63 6.42,11.17 7.67,12.56L2.58,17.58L4,19L9,14L12.11,17.11L12.87,15.07ZM18.5,10H16.5L12,22H14L15.12,19H19.87L21,22H23L18.5,10ZM15.88,17L17.5,12.67L19.12,17H15.88Z"/>
+                    </svg>
+                    <span>English</span>
+                </div>
+                <div class="language-dropdown">
+                    <a href="facility.html" class="language-option">
+                        <img src="https://flagcdn.com/w40/cn.png" alt="中文" class="flag-icon">
+                        <span>中文</span>
+                    </a>
+                    <a href="facility_EN.html" class="language-option active">
+                        <img src="https://flagcdn.com/w40/us.png" alt="English" class="flag-icon">
+                        <span>English</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <nav class="nav-links">
+                <a href="index_EN.html">Home</a>
+                
+                <div class="nav-item">
+                    <a href="products_EN.html" class="dropdown-trigger">Products ▼</a>
+                    <div class="dropdown-content">
+                        <a href="manual-roll_EN.html">Manual Roller Blind Series</a>
+                        <a href="venetian-blind_EN.html">Venetian Blind Series</a>
+                        <a href="roman-blind_EN.html">Roman Blind Series</a>
+                        <a href="motorized-curtain_EN.html">Motorized Curtain Series</a>
+                        <a href="motorized-system_EN.html">Motorized Lifting & Roller Series</a>
+                        <a href="aluminum-tube_EN.html">Aluminum Tube Series</a>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="about_EN.html" class="dropdown-trigger">About Us ▼</a>
+                    <div class="dropdown-content">
+                        <a href="about_EN.html">Company Profile</a>
+                        <a href="timeline_EN.html">Timeline</a>
+                        <a href="facility_EN.html">Manufacturing Facility</a>
+                        <a href="cases_EN.html">Case Studies</a>
+                    </div>
+                </div>
+                
+                <a href="contact_EN.html">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+    <style>
+        /* Manufacturing facility specific styles */
+        .facility-container {
+            padding: 60px 5% 80px;
+            background: linear-gradient(135deg, #f8fafb 0%, #ffffff 50%, #f5f7fa 100%);
+            min-height: 100vh;
+        }
+
+        .facility-intro {
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .facility-intro h2 {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .facility-intro h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #2c5f8d 0%, #4a90c2 100%);
+            border-radius: 2px;
+        }
+
+        .facility-intro p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #555;
+            margin-top: 30px;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .image-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            aspect-ratio: 4/3;
+        }
+
+        .image-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .image-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(44,95,141,0.1) 0%, rgba(74,144,194,0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .image-card:hover::before {
+            opacity: 1;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            transition: all 0.4s ease;
+        }
+
+        .image-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 30px 20px 20px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .image-card:hover .image-overlay {
+            transform: translateY(0);
+        }
+
+        .image-overlay h3 {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .image-overlay p {
+            font-size: 0.95em;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1024px) {
+            .image-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .facility-container {
+                padding: 40px 4% 60px;
+            }
+
+            .facility-intro {
+                margin-bottom: 40px;
+            }
+
+            .facility-intro h2 {
+                font-size: 2em;
+            }
+
+            .facility-intro p {
+                font-size: 1.1em;
+            }
+
+            .image-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .image-card {
+                aspect-ratio: 16/10;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .facility-container {
+                padding: 30px 3% 50px;
+            }
+
+            .facility-intro {
+                margin-bottom: 40px;
+            }
+
+            .facility-intro h2 {
+                font-size: 1.6em;
+            }
+
+            .facility-intro p {
+                font-size: 1em;
+            }
+        }
+    </style>
+    <div class="banner-container">
+        <img src="https://pic1.imgdb.cn/item/683019f458cb8da5c809cbd4.jpg" alt="Manufacturing facility banner" class="banner-image">
+        <h1 class="banner-text">Manufacturing Facility</h1>
+    </div>
+    <nav class="sub-nav">
+        <a href="about_EN.html">Company Profile</a>
+        <a href="timeline_EN.html">Timeline</a>
+        <a href="facility_EN.html">Manufacturing Facility</a>
+        <a href="cases_EN.html">Case Studies</a>
+    </nav>
+    <div class="facility-container">
+        <div class="facility-intro">
+            <h2>Manufacturing Facility</h2>
+            <p>Karey Window Decoration has modern production workshops and advanced manufacturing equipment, strictly following ISO quality management system for production. Our manufacturing team is experienced and skilled, ensuring every product meets international advanced standards. From raw material procurement to finished product delivery, every step undergoes strict quality control to provide customers with reliable and durable window decoration products.</p>
+        </div>
+
+        <div class="image-grid">
+            <div class="image-card">
+                <img src="https://pic1.imgdb.cn/item/688d86ca58cb8da5c8fbca37.jpg" alt="Production workshop overview">
+                <div class="image-overlay">
+                    <h3>Production Workshop Overview</h3>
+                    <p>Modern production workshop with advanced equipment and reasonable layout, providing guarantee for efficient production</p>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <img src="https://pic1.imgdb.cn/item/688d86c958cb8da5c8fbca2b.jpg" alt="Precision processing equipment">
+                <div class="image-overlay">
+                    <h3>Precision Processing Equipment</h3>
+                    <p>Introducing internationally advanced precision processing equipment to ensure product accuracy and quality</p>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <img src="https://pic1.imgdb.cn/item/688d86c358cb8da5c8fbc9a6.jpg" alt="Automated production line">
+                <div class="image-overlay">
+                    <h3>Automated Production Line</h3>
+                    <p>Highly automated production line improves production efficiency and ensures product consistency</p>
+                </div>
+            </div>
+
+            
+
+            <div class="image-card">
+                <img src="https://pic1.imgdb.cn/item/688d86c158cb8da5c8fbc988.jpg" alt="Packaging workshop">
+                <div class="image-overlay">
+                    <h3>Packaging Workshop</h3>
+                    <p>Standardized packaging process and professional packaging materials ensure safe product transportation</p>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <img src="https://pic1.imgdb.cn/item/688d86c058cb8da5c8fbc968.jpg" alt="R&D laboratory">
+                <div class="image-overlay">
+                    <h3>R&D Laboratory</h3>
+                    <p>Equipped with advanced R&D equipment for continuous product innovation and technology upgrades</p>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <img src="https://pic1.imgdb.cn/item/688d86c058cb8da5c8fbc972.jpg" alt="Product display area">
+                <div class="image-overlay">
+                    <h3>Product Display Area</h3>
+                    <p>Product display area showcasing our rich product line and exquisite manufacturing craftsmanship</p>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <img src="https://pic1.imgdb.cn/item/688d86c358cb8da5c8fbc9ac.jpg" alt="Quality control center">
+                <div class="image-overlay">
+                    <h3>Quality Control Center</h3>
+                    <p>Professional quality inspection equipment and strict testing procedures ensure product quality meets standards</p>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <img src="https://pic1.imgdb.cn/item/688d86c258cb8da5c8fbc99a.jpg" alt="Raw material warehouse">
+                <div class="image-overlay">
+                    <h3>Raw Material Warehouse</h3>
+                    <p>Standardized raw material storage management ensuring quality and supply of production materials</p>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <img src="https://pic1.imgdb.cn/item/688d86c258cb8da5c8fbc99b.jpg" alt="Assembly workshop">
+                <div class="image-overlay">
+                    <h3>Assembly Workshop</h3>
+                    <p>Professional assembly team with refined assembly processes ensuring stable product performance</p>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <img src="https://pic1.imgdb.cn/item/688d86bf58cb8da5c8fbc960.jpg" alt="Office area">
+                <div class="image-overlay">
+                    <h3>Office Area</h3>
+                    <p>Modern office environment providing comfortable workspace for management and technical teams</p>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <img src="https://pic1.imgdb.cn/item/688d86c258cb8da5c8fbc99c.jpg" alt="Precision measurement equipment">
+                <div class="image-overlay">
+                    <h3>Precision Measurement Equipment</h3>
+                    <p>High-precision measuring instruments ensuring accurate product dimensions meeting strict technical standards</p>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <img src="https://pic1.imgdb.cn/item/688d86c058cb8da5c8fbc974.jpg" alt="Technical training center">
+                <div class="image-overlay">
+                    <h3>Technical Training Center</h3>
+                    <p>Professional technical training facility for continuously improving employee skills and product quality awareness</p>
+                </div>
+            </div>
+        </div>
+    </div>
+            <footer>
+        <div class="footer-navigation">
+            <!-- Company Information -->
+            <div class="footer-nav-section footer-company-info">
+                <h3>About Us</h3>
+                <p>Company Address: No. 6 Lianxin South Road, Yundonghai Street, Sanshui District, Foshan City, Guangdong Province</p>
+                <p>Phone: 086-0757-87361868</p>
+                <p>Email: Sales@kareyclutch.com</p>
+                <p>Website: www.kareyclutch.com</p>
+            </div>
+
+            <!-- Products -->
+            <div class="footer-nav-section">
+                <h3>Products</h3>
+                <ul>
+                    <li><a href="manual-roll_EN.html">Manual Roller Blind Series</a></li>
+                    <li><a href="venetian-blind_EN.html">Venetian Blind Series</a></li>
+                    <li><a href="roman-blind_EN.html">Roman Blind Series</a></li>
+                    <li><a href="motorized-curtain_EN.html">Motorized Curtain Series</a></li>
+                    <li><a href="motorized-system_EN.html">Motorized Lifting & Roller Series</a></li>
+                    <li><a href="aluminum-tube_EN.html">Aluminum Tube Series</a></li>
+                </ul>
+            </div>
+
+            <!-- Technology & R&D -->
+            <div class="footer-nav-section">
+                <h3>Technology & R&D</h3>
+                <ul>
+                    <li><a href="about_EN.html">R&D Capabilities</a></li>
+                    <li><a href="facility_EN.html">Patent Products</a></li>
+                    <li><a href="timeline_EN.html">Technical Innovation</a></li>
+                    <li><a href="cases_EN.html">Quality Control</a></li>
+                </ul>
+            </div>
+
+            <!-- News & Cases -->
+            <div class="footer-nav-section">
+                <h3>News & Cases</h3>
+                <ul>
+                    <li><a href="cases_EN.html">Case Studies</a></li>
+                    <li><a href="about_EN.html">Company News</a></li>
+                    <li><a href="timeline_EN.html">Industry News</a></li>
+                    <li><a href="contact_EN.html">Media</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Us -->
+            <div class="footer-nav-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><a href="contact_EN.html">Contact Us</a></li>
+                    <li><a href="contact_EN.html">Inquiry</a></li>
+                    <li><a href="contact_EN.html">Message</a></li>
+                </ul>
+            </div>
+
+            <!-- Follow Us -->
+<div class="footer-nav-section footer-social">
+                <h3>Follow Us</h3>
+                <div class="footer-qr-codes">
+                    <div class="footer-qr-item">
+                        <img src="https://pic1.imgdb.cn/item/688dcc5f58cb8da5c8fd0e3f.jpg" alt="WeChat Official Account">
+                        <span>WeChat Official</span>
+                    </div>
+                    <div class="footer-qr-item">
+                        <img src="https://pic1.imgdb.cn/item/688dcc7d58cb8da5c8fd0e5c.jpg" alt="Contact Us">
+                        <span>Contact Us</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- Contact us floating button -->
+    <a href="contact_EN.html" class="contact-float-btn" data-tooltip="Contact Us">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+    </a>
+
+    <script src="global.js"></script>
+</body>
+</html>

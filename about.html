@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>关于我们</title>
+        <link rel="stylesheet" href="global.css">
+    </head>
+   
+<body>
+    <header>
+        <div class="header-left">
+            <img src="https://pic1.imgdb.cn/item/6881f8e858cb8da5c8d57eac.png" alt="公司logo" class="logo">
+            <h1 class="company-name">广东凯瑞窗饰科技有限公司</h1>
+        </div>
+
+        <div class="header-right">
+            <!-- 语言选择器 -->
+            <div class="language-selector">
+                <div class="language-toggle">
+                    <svg class="language-icon" viewBox="0 0 24 24">
+                        <path d="M12.87,15.07L10.33,12.56L10.36,12.53C12.1,10.59 13.34,8.36 14.07,6H17V4H10V2H8V4H1V6H12.17C11.5,7.92 10.44,9.75 9,11.35C8.07,10.32 7.3,9.19 6.69,8H4.69C5.42,9.63 6.42,11.17 7.67,12.56L2.58,17.58L4,19L9,14L12.11,17.11L12.87,15.07ZM18.5,10H16.5L12,22H14L15.12,19H19.87L21,22H23L18.5,10ZM15.88,17L17.5,12.67L19.12,17H15.88Z"/>
+                    </svg>
+                    <span>中文</span>
+                </div>
+                <div class="language-dropdown">
+                    <a href="about.html" class="language-option active">
+                        <img src="https://flagcdn.com/w40/cn.png" alt="中文" class="flag-icon">
+                        <span>中文</span>
+                    </a>
+                    <a href="about_EN.html" class="language-option">
+                        <img src="https://flagcdn.com/w40/us.png" alt="English" class="flag-icon">
+                        <span>English</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <nav class="nav-links">
+                <a href="index.html">首页</a>
+
+                <div class="nav-item">
+                    <a href="products.html" class="dropdown-trigger">产品中心 ▼</a>
+                    <div class="dropdown-content">
+                        <a href="manual-roll.html">手动卷帘系列</a>
+                        <a href="venetian-blind.html">百叶帘系列</a>
+                        <a href="roman-blind.html">罗马帘系列</a>
+                        <a href="motorized-curtain.html">电动开合帘系列</a>
+                        <a href="motorized-system.html">电动升降及电动卷帘系列</a>
+                        <a href="aluminum-tube.html">铝管系列</a>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="about.html" class="dropdown-trigger">关于我们 ▼</a>
+                    <div class="dropdown-content">
+                        <a href="about.html">公司简介</a>
+                        <a href="timeline.html">时间历程</a>
+                        <a href="facility.html">制造车间</a>
+                        <a href="cases.html">合作案例</a>
+                    </div>
+                </div>
+
+                <a href="contact.html">联系我们</a>
+            </nav>
+        </div>
+    </header>
+    <style>
+        /* 专业关于我们页面样式 */
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .about-wrapper {
+            padding: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+            pointer-events: none;
+        }
+
+        .about-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 20%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(44,95,141,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .container {
+            display: flex;
+            max-width: 1600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 25px 50px rgba(0,0,0,0.15),
+                0 12px 24px rgba(0,0,0,0.1),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+            border-radius: 24px;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow:
+                0 35px 70px rgba(0,0,0,0.2),
+                0 15px 30px rgba(0,0,0,0.15),
+                inset 0 1px 0 rgba(255,255,255,0.9);
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2c5f8d 0%, #4a90c2 50%, #2c5f8d 100%);
+        }
+
+        .image-section {
+            flex: 5;
+            padding: 40px;
+            position: relative;
+            background: linear-gradient(135deg, rgba(44,95,141,0.05) 0%, rgba(74,144,194,0.05) 100%);
+        }
+
+        .image-container {
+            position: relative;
+            height: 100%;
+            min-height: 500px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow:
+                0 20px 40px rgba(0,0,0,0.15),
+                0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .company-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            filter: brightness(1.05) contrast(1.1) saturate(1.1);
+        }
+
+        .image-container:hover .company-image {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(44,95,141,0.8));
+            color: white;
+            padding: 30px;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .image-container:hover .image-overlay {
+            transform: translateY(0);
+        }
+
+        .overlay-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .overlay-subtitle {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .content-section {
+            flex: 7;
+            padding: 50px;
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+            position: relative;
+        }
+
+        .company-title {
+            color: #2c5f8d;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .company-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #2c5f8d 0%, #4a90c2 100%);
+            border-radius: 2px;
+        }
+
+        .company-subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        .content-text {
+            color: #555;
+            line-height: 1.9;
+            font-size: 16px;
+            text-align: justify;
+        }
+
+        .content-text p {
+            margin-bottom: 24px;
+            position: relative;
+            padding-left: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .content-text p::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 4px;
+            height: 4px;
+            background: #2c5f8d;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        .content-text p:hover {
+            color: #333;
+            padding-left: 25px;
+        }
+
+        .content-text p:hover::before {
+            opacity: 1;
+            transform: scale(1.5);
+        }
+
+        .highlight {
+            color: #2c5f8d;
+            font-weight: 600;
+            background: linear-gradient(120deg, rgba(44,95,141,0.1) 0%, rgba(74,144,194,0.1) 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .highlight:hover {
+            background: linear-gradient(120deg, rgba(44,95,141,0.2) 0%, rgba(74,144,194,0.2) 100%);
+            transform: translateY(-1px);
+        }
+
+        .stats-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(44,95,141,0.05) 0%, rgba(74,144,194,0.05) 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(44,95,141,0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(44,95,141,0.1);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(44,95,141,0.15);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: 700;
+            color: #2c5f8d;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            font-weight: 500;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                margin: 20px;
+                max-width: none;
+            }
+
+            .image-section {
+                padding: 20px 30px;
+                margin: 20px 0;
+            }
+
+            .image-container {
+                height: 400px;
+            }
+
+            .content-section {
+                padding: 40px 30px;
+            }
+
+            .company-title {
+                font-size: 1.8em;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-wrapper {
+                padding: 30px 0;
+            }
+
+            .container {
+                flex-direction: column;
+                margin: 15px;
+                border-radius: 16px;
+            }
+
+            .image-section {
+                flex: none;
+                padding: 20px;
+            }
+
+            .image-container {
+                min-height: 300px;
+            }
+
+            .content-section {
+                flex: none;
+                padding: 30px 20px;
+            }
+
+            .company-title {
+                font-size: 1.5em;
+            }
+
+            .content-text {
+                font-size: 15px;
+                line-height: 1.7;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .stat-item {
+                padding: 15px;
+            }
+
+            .stat-number {
+                font-size: 1.5em;
+            }
+        }
+
+        /* 滚动动画效果 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* 数字计数动画 */
+        .stat-number {
+            transition: all 0.3s ease;
+        }
+
+        .counting {
+            color: #4a90c2;
+            transform: scale(1.1);
+        }
+    </style>
+    <div class="banner-container">
+        <img src="https://pic1.imgdb.cn/item/683019f458cb8da5c809cbd4.jpg" alt="关于我们banner" class="banner-image">
+        <h1 class="banner-text">关于我们</h1>
+    </div>
+
+    <nav class="sub-nav">
+        <a href="about.html">公司简介</a>
+        <a href="timeline.html">时间历程</a>
+        <a href="facility.html">制造车间</a>
+        <a href="cases.html">合作案例</a>
+    </nav>
+    <div class="about-wrapper">
+        <div class="container">
+            <div class="content-section slide-in-right">
+                <h1 class="company-title fade-in">广东凯瑞窗饰科技有限公司</h1>
+                <p class="company-subtitle fade-in">专业窗饰配件制造商 · 近二十年行业深耕 · 全球品质服务</p>
+
+                <div class="image-section slide-in-left">
+                    <div class="image-container">
+                        <img src="https://pic1.imgdb.cn/item/688d86ca58cb8da5c8fbca40.jpg" alt="凯瑞窗饰工厂" class="company-image">
+                        <div class="image-overlay">
+                            <div class="overlay-title">现代化生产基地</div>
+                            <div class="overlay-subtitle">70000平方米花园式工业园区</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-text">
+                    <p>凯瑞窗饰创建于 2006 年，2025 年注册为广东凯瑞窗饰科技有限公司，深耕窗饰制品领域近二十余载，是一家集研发、生产、销售于一体的现代化企业。公司始终秉持<span class="highlight">"品质为本，创新为魂"</span>的经营理念，专注于为全球客户提供高品质、多样化的窗帘配件解决方案，致力于成为行业信赖的标杆品牌。</p>
+
+                    <p>公司位于拥有装备制造和泛家居两个万亿级产业集群的广东省佛山市，集团自有<span class="highlight">70000 平方米花园式工业园区</span>，公司严格把控产品全流程质量，从原材料采购到生产工艺均采用国际标准，配备先进检测设备及专业品控团队，确保每一件产品耐用性、安全性与美观度兼备。</p>
+
+                    <p>我们的卷帘、百叶、罗马帘、开合帘、升降帘、蜂巢帘、柔纱帘、香格里拉帘、窗帘导轨等核心配件以精准的适配性和稳定性赢得市场口碑，广泛应用于家居、酒店、办公及商业空间场景。</p>
+
+                    <p>创新驱动，技术领先，依托经验丰富的研发团队，公司持续优化产品结构并开发新型环保材料，推出<span class="highlight">静音、手电通用系统</span>等创新产品，满足市场对功能性、个性化及绿色环保的多元化需求。目前已获<span class="highlight">多项国家专利认证</span>，并与国内外知名窗帘品牌建立长期战略合作。</p>
+
+                    <p>客户至上，服务赋能，欢迎国内外客户提供样品，我们提供一站式产品定制服务，从方案设计到售后支持全程跟进，快速响应客户需求。凭借高效供应链体系与全球化布局，产品远销<span class="highlight">欧美、东南亚等 30 余个国家和地区</span>，以高性价比和专业服务助力合作伙伴提升竞争力。</p>
+
+                    <p>展望未来，凯瑞公司将继续坚守品质初心，深化技术创新与数字化转型，推动行业标准升级，为全球用户创造更优质的产品体验，携手合作伙伴共赢发展。</p>
+                </div>
+
+                <div class="stats-section">
+                    <h3 style="color: #2c5f8d; margin-bottom: 20px; font-size: 1.3em;">企业实力数据</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number">2006</div>
+                            <div class="stat-label">创立年份</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">70000</div>
+                            <div class="stat-label">厂区面积(㎡)</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">30+</div>
+                            <div class="stat-label">出口国家</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">19</div>
+                            <div class="stat-label">行业经验(年)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+            <footer>
+        <div class="footer-navigation">
+            <!-- 公司信息 -->
+            <div class="footer-nav-section footer-company-info">
+                <h3>关于我们</h3>
+                <p>公司地址：广东省佛山市三水区云东海街道联信南路6号</p>
+                <p>电话：086-0757-87361868</p>
+                <p>邮箱：Sales@kareyclutch.com</p>
+                <p>网址：www.kareyclutch.com</p>
+            </div>
+
+            <!-- 产品中心 -->
+            <div class="footer-nav-section">
+                <h3>产品中心</h3>
+                <ul>
+                    <li><a href="manual-roll.html">手动卷帘系列</a></li>
+                    <li><a href="venetian-blind.html">百叶帘系列</a></li>
+                    <li><a href="roman-blind.html">罗马帘系列</a></li>
+                    <li><a href="motorized-curtain.html">电动开合帘系列</a></li>
+                    <li><a href="motorized-system.html">电动升降及电动卷帘系列</a></li>
+                    <li><a href="aluminum-tube.html">铝管系列</a></li>
+                </ul>
+            </div>
+
+            <!-- 技术研发 -->
+            <div class="footer-nav-section">
+                <h3>技术研发</h3>
+                <ul>
+                    <li><a href="about.html">研发实力</a></li>
+                    <li><a href="facility.html">专利产品</a></li>
+                    <li><a href="timeline.html">技术创新</a></li>
+                    <li><a href="cases.html">质量控制</a></li>
+                </ul>
+            </div>
+
+            <!-- 案例新闻 -->
+            <div class="footer-nav-section">
+                <h3>案例新闻</h3>
+                <ul>
+                    <li><a href="cases.html">案例展示</a></li>
+                    <li><a href="about.html">公司新闻</a></li>
+                    <li><a href="timeline.html">行业动态</a></li>
+                    <li><a href="contact.html">媒体</a></li>
+                </ul>
+            </div>
+
+            <!-- 联系我们 -->
+            <div class="footer-nav-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li><a href="contact.html">联系我们</a></li>
+                    <li><a href="contact.html">咨询</a></li>
+                    <li><a href="contact.html">留言</a></li>
+                </ul>
+            </div>
+
+            <!-- 关注我们 -->
+            <div class="footer-nav-section footer-social">
+                <h3>关注我们</h3>
+                <div class="footer-qr-codes">
+                    <div class="footer-qr-item">
+                        <img src="https://pic1.imgdb.cn/item/688dcc5f58cb8da5c8fd0e3f.jpg" alt="微信公众号">
+                        <span>微信公众号</span>
+                    </div>
+                    <div class="footer-qr-item">
+                        <img src="https://pic1.imgdb.cn/item/688dcc7d58cb8da5c8fd0e5c.jpg" alt="联系我们">
+                        <span>联系我们</span>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- 联系我们悬浮按钮 -->
+    <a href="contact.html" class="contact-float-btn" data-tooltip="联系我们">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+    </a>
+
+    <script src="global.js"></script>
+    <script>
+        // 专业动画效果控制
+        document.addEventListener('DOMContentLoaded', function() {
+            // 滚动动画观察器
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+
+                        // 如果是统计数字，启动计数动画
+                        if (entry.target.classList.contains('stat-item')) {
+                            animateNumber(entry.target);
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            // 观察所有需要动画的元素
+            const animatedElements = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .stat-item');
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+
+            // 数字计数动画
+            function animateNumber(statItem) {
+                const numberElement = statItem.querySelector('.stat-number');
+                const finalNumber = numberElement.textContent;
+                const isYear = finalNumber.includes('2006');
+                const hasPlus = finalNumber.includes('+');
+
+                let targetNumber;
+                if (isYear) {
+                    targetNumber = 2006;
+                } else {
+                    targetNumber = parseInt(finalNumber.replace(/[^\d]/g, ''));
+                }
+
+                if (isNaN(targetNumber)) return;
+
+                let currentNumber = 0;
+                const increment = targetNumber / 60; // 60帧动画
+                const duration = 2000; // 2秒
+                const stepTime = duration / 60;
+
+                numberElement.classList.add('counting');
+
+                const timer = setInterval(() => {
+                    currentNumber += increment;
+
+                    if (currentNumber >= targetNumber) {
+                        currentNumber = targetNumber;
+                        clearInterval(timer);
+                        numberElement.classList.remove('counting');
+                    }
+
+                    if (isYear) {
+                        numberElement.textContent = Math.floor(currentNumber);
+                    } else if (hasPlus) {
+                        numberElement.textContent = Math.floor(currentNumber) + '+';
+                    } else if (finalNumber.includes('000')) {
+                        numberElement.textContent = Math.floor(currentNumber);
+                    } else {
+                        numberElement.textContent = Math.floor(currentNumber);
+                    }
+                }, stepTime);
+            }
+
+            // 添加鼠标跟随效果
+            const container = document.querySelector('.container');
+            if (container) {
+                container.addEventListener('mousemove', (e) => {
+                    const rect = container.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+
+                    const rotateX = (y - centerY) / centerY * 2;
+                    const rotateY = (centerX - x) / centerX * 2;
+
+                    container.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+                });
+
+                container.addEventListener('mouseleave', () => {
+                    container.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+                });
+            }
+
+            // 平滑滚动到锚点
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // 延迟显示动画，创造层次感
+            setTimeout(() => {
+                document.querySelector('.slide-in-left')?.classList.add('visible');
+            }, 200);
+
+            setTimeout(() => {
+                document.querySelector('.slide-in-right')?.classList.add('visible');
+            }, 400);
+
+            setTimeout(() => {
+                document.querySelectorAll('.fade-in').forEach((el, index) => {
+                    setTimeout(() => {
+                        el.classList.add('visible');
+                    }, index * 100);
+                });
+            }, 600);
+        });
+    </script>
+</body>
+</html>

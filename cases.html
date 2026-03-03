@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>合作案例 - 广东凯瑞窗饰科技有限公司</title>
+    <meta name="description" content="广东凯瑞窗饰科技有限公司合作案例展示，包括各类窗帘产品的实际应用案例和客户项目。">
+    <link rel="stylesheet" href="global.css">
+    <style>
+
+        /* 专业案例展示样式 */
+        .cases-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            background: #f8f9fa;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            color: #2c5f8d;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #2c5f8d, #4a90e2);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2em;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* 案例网格布局 */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .case-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .case-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .case-image-container {
+            position: relative;
+            overflow: hidden;
+            height: 280px;
+        }
+
+        .case-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.6s ease;
+        }
+
+        .case-card:hover .case-image {
+            transform: scale(1.08);
+        }
+
+        .case-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .case-card:hover .case-overlay {
+            opacity: 1;
+        }
+
+        .case-category {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(44, 95, 141, 0.9);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .case-info {
+            padding: 30px;
+        }
+
+        .case-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #2c5f8d;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .case-description {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 1em;
+        }
+
+        .case-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .case-location {
+            display: flex;
+            align-items: center;
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        .case-location::before {
+            content: '📍';
+            margin-right: 8px;
+        }
+
+        .case-date {
+            color: #2c5f8d;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        /* 专业图片查看器 */
+        .image-viewer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .image-viewer.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .viewer-container {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .viewer-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .close-viewer {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-size: 18px;
+        }
+
+        .close-viewer:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.1);
+        }
+
+        .close-viewer::before,
+        .close-viewer::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 2px;
+            background: white;
+            border-radius: 1px;
+        }
+
+        .close-viewer::before {
+            transform: rotate(45deg);
+        }
+
+        .close-viewer::after {
+            transform: rotate(-45deg);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .banner-container {
+                height: 250px;
+                margin-bottom: 40px;
+            }
+
+            .banner-text {
+                font-size: 2.2em;
+                letter-spacing: 2px;
+                padding: 0 20px;
+            }
+
+            .cases-container {
+                padding: 40px 15px;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            .section-subtitle {
+                font-size: 1em;
+            }
+
+            .cases-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .case-card {
+                border-radius: 12px;
+            }
+
+            .case-image-container {
+                height: 220px;
+            }
+
+            .case-info {
+                padding: 25px;
+            }
+
+            .case-title {
+                font-size: 1.2em;
+            }
+
+            .case-description {
+                font-size: 0.95em;
+            }
+
+            .close-viewer {
+                top: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .banner-container {
+                height: 200px;
+            }
+
+            .banner-text {
+                font-size: 1.8em;
+                letter-spacing: 1px;
+            }
+
+            .cases-container {
+                padding: 30px 10px;
+            }
+
+            .section-header {
+                margin-bottom: 40px;
+            }
+
+            .section-title {
+                font-size: 1.8em;
+            }
+
+            .cases-grid {
+                gap: 25px;
+            }
+
+            .case-image-container {
+                height: 200px;
+            }
+
+            .case-info {
+                padding: 20px;
+            }
+
+            .case-details {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <img src="https://pic1.imgdb.cn/item/6881f8e858cb8da5c8d57eac.png" alt="公司logo" class="logo">
+            <h1 class="company-name">广东凯瑞窗饰科技有限公司</h1>
+        </div>
+
+        <div class="header-right">
+            <!-- 语言选择器 -->
+            <div class="language-selector">
+                <div class="language-toggle">
+                    <svg class="language-icon" viewBox="0 0 24 24">
+                        <path d="M12.87,15.07L10.33,12.56L10.36,12.53C12.1,10.59 13.34,8.36 14.07,6H17V4H10V2H8V4H1V6H12.17C11.5,7.92 10.44,9.75 9,11.35C8.07,10.32 7.3,9.19 6.69,8H4.69C5.42,9.63 6.42,11.17 7.67,12.56L2.58,17.58L4,19L9,14L12.11,17.11L12.87,15.07ZM18.5,10H16.5L12,22H14L15.12,19H19.87L21,22H23L18.5,10ZM15.88,17L17.5,12.67L19.12,17H15.88Z"/>
+                    </svg>
+                    <span>中文</span>
+                </div>
+                <div class="language-dropdown">
+                    <a href="cases.html" class="language-option active">
+                        <img src="https://flagcdn.com/w40/cn.png" alt="中文" class="flag-icon">
+                        <span>中文</span>
+                    </a>
+                    <a href="cases_EN.html" class="language-option">
+                        <img src="https://flagcdn.com/w40/us.png" alt="English" class="flag-icon">
+                        <span>English</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <nav class="nav-links">
+            <a href="index.html">首页</a>
+
+            <div class="nav-item">
+                <a href="products.html" class="dropdown-trigger">产品中心 ▼</a>
+                <div class="dropdown-content">
+                    <a href="manual-roll.html">手动卷帘系列</a>
+                    <a href="venetian-blind.html">百叶帘系列</a>
+                    <a href="roman-blind.html">罗马帘系列</a>
+                    <a href="motorized-curtain.html">电动开合帘系列</a>
+                    <a href="motorized-system.html">电动升降及电动卷帘系列</a>
+                    <a href="aluminum-tube.html">铝管系列</a>
+                </div>
+            </div>
+
+            <div class="nav-item">
+                <a href="about.html" class="dropdown-trigger">关于我们 ▼</a>
+                <div class="dropdown-content">
+                    <a href="about.html">公司简介</a>
+                    <a href="timeline.html">时间历程</a>
+                    <a href="facility.html">制造车间</a>
+                    <a href="cases.html">合作案例</a>
+                </div>
+            </div>
+
+            <a href="contact.html">联系我们</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="banner-container">
+        <img src="https://pic1.imgdb.cn/item/683019f458cb8da5c809cbd4.jpg" alt="合作案例banner" class="banner-image">
+        <h1 class="banner-text">合作案例</h1>
+    </div>
+
+    <nav class="sub-nav">
+        <a href="about.html">公司简介</a>
+        <a href="timeline.html">时间历程</a>
+        <a href="facility.html">制造车间</a>
+        <a href="cases.html">合作案例</a>
+    </nav>
+
+    <div class="cases-container">
+        <div class="section-header">
+            <h2 class="section-title">精品案例展示</h2>
+            <p class="section-subtitle">我们为众多知名企业和项目提供专业的窗饰解决方案，以卓越的品质和服务赢得客户信赖</p>
+        </div>
+
+        <div class="cases-grid">
+            <div class="case-card">
+                <div class="case-image-container">
+                    <img src="https://pic1.imgdb.cn/item/6835c75458cb8da5c812c976.png" alt="大兴国际机场" class="case-image">
+                    <div class="case-overlay"></div>
+                    <div class="case-category">机场项目</div>
+                </div>
+                <div class="case-info">
+                    <h3 class="case-title">北京大兴国际机场</h3>
+                    <p class="case-description">为北京大兴国际机场提供高品质百叶帘系统，满足大型公共建筑的严格要求，实现完美的光线控制和美观效果。</p>
+                    <div class="case-details">
+                        <div class="case-location">北京市</div>
+                        <div class="case-date">2019年</div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="case-card">
+                <div class="case-image-container">
+                    <img src="https://pic1.imgdb.cn/item/6835c72d58cb8da5c812c94c.png" alt="保利地产项目" class="case-image">
+                    <div class="case-overlay"></div>
+                    <div class="case-category">制造工厂</div>
+                </div>
+                <div class="case-info">
+                    <h3 class="case-title">北京小米汽车工厂</h3>
+                    <p class="case-description">为北京小米汽车工厂提供多种定制化窗饰产品，满足高品质制造车间的需求。</p>
+                    <div class="case-details">
+                        <div class="case-location">北京市</div>
+                        <div class="case-date">2022年</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-image-container">
+                    <img src="https://pic1.imgdb.cn/item/6835c72d58cb8da5c812c94d.png" alt="华为松山湖园区" class="case-image">
+                    <div class="case-overlay"></div>
+                    <div class="case-category">科技园区</div>
+                </div>
+                <div class="case-info">
+                    <h3 class="case-title">华为松山湖团泊洼园区</h3>
+                    <p class="case-description">为华为松山湖园区提供电动卷帘、电动带钢丝卷帘、手动卷帘等多种产品，满足不同区域的功能需求。</p>
+                    <div class="case-details">
+                        <div class="case-location">东莞市</div>
+                        <div class="case-date">2021年</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-image-container">
+                    <img src="https://pic1.imgdb.cn/item/6835c72e58cb8da5c812c94f.png" alt="万科总部" class="case-image">
+                    <div class="case-overlay"></div>
+                    <div class="case-category">企业总部</div>
+                </div>
+                <div class="case-info">
+                    <h3 class="case-title">唯品会全球总部大厦</h3>
+                    <p class="case-description">为唯品会全球总部大厦提供全套窗饰解决方案，包括电动卷帘，电动蜂巢帘，电动香格里拉帘，电动防风卷帘等，提升办公环境品质。</p>
+                    <div class="case-details">
+                        <div class="case-location">广州市</div>
+                        <div class="case-date">2022年</div>
+                    </div>
+                </div>
+            </div>
+
+             <div class="case-card">
+                <div class="case-image-container">
+                    <img src="https://pic1.imgdb.cn/item/6835c72d58cb8da5c812c94b.png" alt="星河湾总部" class="case-image">
+                    <div class="case-overlay"></div>
+                    <div class="case-category">商业地产</div>
+                </div>
+                <div class="case-info">
+                    <h3 class="case-title">星河湾集团总部</h3>
+                    <p class="case-description">为星河湾集团总部大楼提供卷帘和罗马帘系统，打造现代化办公环境，体现企业的专业形象和品味。</p>
+                    <div class="case-details">
+                        <div class="case-location">广州市</div>
+                        <div class="case-date">2020年</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-image-container">
+                    <img src="https://pic1.imgdb.cn/item/6835c72d58cb8da5c812c94a.png" alt="碧桂园项目" class="case-image">
+                    <div class="case-overlay"></div>
+                    <div class="case-category">企业总部</div>
+                </div>
+                <div class="case-info">
+                    <h3 class="case-title">象屿总部</h3>
+                    <p class="case-description">为厦门象屿总部提供大面积窗饰系统，实现商业空间的功能性和美观性完美结合。</p>
+                    <div class="case-details">
+                        <div class="case-location">厦门市</div>
+                        <div class="case-date">2023年</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 专业图片查看器 -->
+    <div class="image-viewer" id="imageViewer">
+        <div class="viewer-container">
+            <img src="" alt="案例详情" class="viewer-image" id="viewerImage">
+            <div class="close-viewer" id="closeViewer"></div>
+        </div>
+    </div>
+
+            <footer>
+        <div class="footer-navigation">
+            <!-- 公司信息 -->
+            <div class="footer-nav-section footer-company-info">
+                <h3>关于我们</h3>
+                <p>公司地址：广东省佛山市三水区云东海街道联信南路6号</p>
+                <p>电话：086-0757-87361868</p>
+                <p>邮箱：Sales@kareyclutch.com</p>
+                <p>网址：www.kareyclutch.com</p>
+            </div>
+
+            <!-- 产品中心 -->
+            <div class="footer-nav-section">
+                <h3>产品中心</h3>
+                <ul>
+                    <li><a href="manual-roll.html">手动卷帘系列</a></li>
+                    <li><a href="venetian-blind.html">百叶帘系列</a></li>
+                    <li><a href="roman-blind.html">罗马帘系列</a></li>
+                    <li><a href="motorized-curtain.html">电动开合帘系列</a></li>
+                    <li><a href="motorized-system.html">电动升降及电动卷帘系列</a></li>
+                    <li><a href="aluminum-tube.html">铝管系列</a></li>
+                </ul>
+            </div>
+
+            <!-- 技术研发 -->
+            <div class="footer-nav-section">
+                <h3>技术研发</h3>
+                <ul>
+                    <li><a href="about.html">研发实力</a></li>
+                    <li><a href="facility.html">专利产品</a></li>
+                    <li><a href="timeline.html">技术创新</a></li>
+                    <li><a href="cases.html">质量控制</a></li>
+                </ul>
+            </div>
+
+            <!-- 案例新闻 -->
+            <div class="footer-nav-section">
+                <h3>案例新闻</h3>
+                <ul>
+                    <li><a href="cases.html">案例展示</a></li>
+                    <li><a href="about.html">公司新闻</a></li>
+                    <li><a href="timeline.html">行业动态</a></li>
+                    <li><a href="contact.html">媒体</a></li>
+                </ul>
+            </div>
+
+            <!-- 联系我们 -->
+            <div class="footer-nav-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li><a href="contact.html">联系我们</a></li>
+                    <li><a href="contact.html">咨询</a></li>
+                    <li><a href="contact.html">留言</a></li>
+                </ul>
+            </div>
+
+            <!-- 关注我们 -->
+            <div class="footer-nav-section footer-social">
+                <h3>关注我们</h3>
+                <div class="footer-qr-codes">
+                    <div class="footer-qr-item">
+                        <img src="https://pic1.imgdb.cn/item/688dcc5f58cb8da5c8fd0e3f.jpg" alt="微信公众号">
+                        <span>微信公众号</span>
+                    </div>
+                    <div class="footer-qr-item">
+                        <img src="https://pic1.imgdb.cn/item/688dcc7d58cb8da5c8fd0e5c.jpg" alt="联系我们">
+                        <span>联系我们</span>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- 联系我们悬浮按钮 -->
+    <a href="contact.html" class="contact-float-btn" data-tooltip="联系我们">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+    </a>
+
+    <script src="global.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const imageViewer = document.getElementById('imageViewer');
+            const viewerImage = document.getElementById('viewerImage');
+            const closeViewer = document.getElementById('closeViewer');
+            const caseImages = document.querySelectorAll('.case-image');
+
+            // 图片点击事件
+            caseImages.forEach(image => {
+                image.addEventListener('click', function() {
+                    viewerImage.src = this.src;
+                    imageViewer.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            // 关闭查看器
+            function closeImageViewer() {
+                imageViewer.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            closeViewer.addEventListener('click', closeImageViewer);
+
+            imageViewer.addEventListener('click', function(e) {
+                if (e.target === imageViewer) {
+                    closeImageViewer();
+                }
+            });
+
+            // ESC键关闭
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && imageViewer.classList.contains('active')) {
+                    closeImageViewer();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

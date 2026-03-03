@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>时间历程</title>
+        <link rel="stylesheet" href="global.css">
+    </head>
+<body>
+    <header>
+        <div class="header-left">
+            <img src="https://pic1.imgdb.cn/item/6881f8e858cb8da5c8d57eac.png" alt="公司logo" class="logo">
+            <h1 class="company-name">广东凯瑞窗饰科技有限公司</h1>
+        </div>
+
+        <div class="header-right">
+            <!-- 语言选择器 -->
+            <div class="language-selector">
+                <div class="language-toggle">
+                    <svg class="language-icon" viewBox="0 0 24 24">
+                        <path d="M12.87,15.07L10.33,12.56L10.36,12.53C12.1,10.59 13.34,8.36 14.07,6H17V4H10V2H8V4H1V6H12.17C11.5,7.92 10.44,9.75 9,11.35C8.07,10.32 7.3,9.19 6.69,8H4.69C5.42,9.63 6.42,11.17 7.67,12.56L2.58,17.58L4,19L9,14L12.11,17.11L12.87,15.07ZM18.5,10H16.5L12,22H14L15.12,19H19.87L21,22H23L18.5,10ZM15.88,17L17.5,12.67L19.12,17H15.88Z"/>
+                    </svg>
+                    <span>中文</span>
+                </div>
+                <div class="language-dropdown">
+                    <a href="timeline.html" class="language-option active">
+                        <img src="https://flagcdn.com/w40/cn.png" alt="中文" class="flag-icon">
+                        <span>中文</span>
+                    </a>
+                    <a href="timeline_EN.html" class="language-option">
+                        <img src="https://flagcdn.com/w40/us.png" alt="English" class="flag-icon">
+                        <span>English</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <nav class="nav-links">
+                <a href="index.html">首页</a>
+
+                <div class="nav-item">
+                    <a href="products.html" class="dropdown-trigger">产品中心 ▼</a>
+                    <div class="dropdown-content">
+                        <a href="manual-roll.html">手动卷帘系列</a>
+                        <a href="venetian-blind.html">百叶帘系列</a>
+                        <a href="roman-blind.html">罗马帘系列</a>
+                        <a href="motorized-curtain.html">电动开合帘系列</a>
+                        <a href="motorized-system.html">电动升降及电动卷帘系列</a>
+                        <a href="aluminum-tube.html">铝管系列</a>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="about.html" class="dropdown-trigger">关于我们 ▼</a>
+                    <div class="dropdown-content">
+                        <a href="about.html">公司简介</a>
+                        <a href="timeline.html">时间历程</a>
+                        <a href="facility.html">制造车间</a>
+                        <a href="cases.html">合作案例</a>
+                    </div>
+                </div>
+
+                <a href="contact.html">联系我们</a>
+            </nav>
+        </div>
+    </header>
+    <div class="banner-container">
+        <img src="https://pic1.imgdb.cn/item/683019f458cb8da5c809cbd4.jpg" alt="公司历程banner" class="banner-image">
+        <h1 class="banner-text">发展历程</h1>
+    </div>
+
+    <nav class="sub-nav">
+        <a href="about.html">公司简介</a>
+        <a href="timeline.html">时间历程</a>
+        <a href="facility.html">制造车间</a>
+        <a href="cases.html">合作案例</a>
+    </nav>
+
+    <div class="timeline-page">
+        <div class="timeline-header">
+            <h1>创新发展历程</h1>
+            <p>近二十年专注窗饰制品研发，见证每一次技术突破与产品创新</p>
+        </div>
+    <style>
+        /* 页面整体样式 */
+        .timeline-page {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+
+        /* 页面标题区域 */
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 0 20px;
+        }
+
+        .timeline-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2c5f8d 0%, #4a90c2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .timeline-header p {
+            font-size: 1.3rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* 现代时间线容器 */
+        .timeline-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        /* 时间线主轴 - 现代渐变设计 */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(180deg,
+                #2c5f8d 0%,
+                #4a90c2 25%,
+                #5ba3d4 50%,
+                #4a90c2 75%,
+                #2c5f8d 100%);
+            border-radius: 3px;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px rgba(44, 95, 141, 0.3);
+        }
+
+        /* 时间线项目 */
+        .timeline-item {
+            display: flex;
+            margin-bottom: 80px;
+            position: relative;
+            align-items: center;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        /* 年份圆圈 */
+        .year-circle {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #2c5f8d 0%, #4a90c2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+            box-shadow:
+                0 8px 25px rgba(44, 95, 141, 0.4),
+                0 0 0 8px rgba(255, 255, 255, 1),
+                0 0 0 12px rgba(44, 95, 141, 0.1);
+            z-index: 10;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .timeline-item:hover .year-circle {
+            transform: translateX(-50%) scale(1.1);
+            box-shadow:
+                0 12px 35px rgba(44, 95, 141, 0.5),
+                0 0 0 8px rgba(255, 255, 255, 1),
+                0 0 0 16px rgba(44, 95, 141, 0.15);
+        }
+
+        /* 内容卡片 */
+        .content-card {
+            width: calc(50% - 60px);
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.08),
+                0 8px 16px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow: hidden;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2c5f8d 0%, #4a90c2 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .timeline-item:hover .content-card {
+            transform: translateY(-8px);
+            box-shadow:
+                0 30px 60px rgba(0, 0, 0, 0.12),
+                0 16px 32px rgba(44, 95, 141, 0.1);
+        }
+
+        .timeline-item:hover .content-card::before {
+            transform: scaleX(1);
+        }
+
+        /* 箭头指向中心 */
+        .content-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 0;
+            height: 0;
+            border: 15px solid transparent;
+            transform: translateY(-50%);
+        }
+
+        .timeline-item:nth-child(odd) .content-card::after {
+            right: -30px;
+            border-left-color: white;
+        }
+
+        .timeline-item:nth-child(even) .content-card::after {
+            left: -30px;
+            border-right-color: white;
+        }
+
+        /* 内容文字样式 */
+        .content-text {
+            color: #374151;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        /* 关键词高亮 */
+        .highlight {
+            background: linear-gradient(135deg, rgba(44, 95, 141, 0.1) 0%, rgba(74, 144, 194, 0.1) 100%);
+            color: #2c5f8d;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .timeline-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .timeline-header p {
+                font-size: 1.1rem;
+            }
+
+            .timeline-line {
+                left: 30px;
+                transform: none;
+            }
+
+            .timeline-item {
+                flex-direction: row !important;
+                margin-bottom: 50px;
+                padding-left: 80px;
+            }
+
+            .year-circle {
+                left: 30px;
+                transform: translateX(-50%);
+                width: 60px;
+                height: 60px;
+                font-size: 1rem;
+            }
+
+            .content-card {
+                width: 100%;
+                margin-left: 20px;
+                padding: 25px;
+            }
+
+            .content-card::after {
+                display: none;
+            }
+
+            .content-text {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .timeline-header h1 {
+                font-size: 2rem;
+            }
+
+            .timeline-container {
+                padding: 0 15px;
+            }
+
+            .timeline-item {
+                padding-left: 70px;
+                margin-bottom: 40px;
+            }
+
+            .year-circle {
+                width: 50px;
+                height: 50px;
+                font-size: 0.9rem;
+            }
+
+            .content-card {
+                padding: 20px;
+                border-radius: 16px;
+            }
+
+            .content-text {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+        }
+    </style>
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+
+            <div class="timeline-item">
+                <div class="year-circle">2006</div>
+                <div class="content-card">
+                    <div class="content-text">
+                        <span class="highlight">广州市伽瑞窗饰制品有限公司成立</span>，研发第一套<span class="highlight">塑料芯轴的重载卷帘手动系统</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year-circle">2007</div>
+                <div class="content-card">
+                    <div class="content-text">
+                        研发<span class="highlight">金属弹簧座的重载罗马帘系统</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year-circle">2008</div>
+                <div class="content-card">
+                    <div class="content-text">
+                        研发<span class="highlight">金属芯核心技术的卷帘系统</span>，开发<span class="highlight">50木百叶拉珠系统</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year-circle">2009</div>
+                <div class="content-card">
+                    <div class="content-text">
+                        研发具有<span class="highlight">自适应的拉珠式的25百叶重载系统</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year-circle">2010</div>
+                <div class="content-card">
+                    <div class="content-text">
+                        研发成功超过<span class="highlight">20KG的超重载卷帘系统</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year-circle">2011</div>
+                <div class="content-card">
+                    <div class="content-text">
+                        研发成功<span class="highlight">重载弹簧卷帘系统</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year-circle">2012</div>
+                <div class="content-card">
+                    <div class="content-text">
+                        研发<span class="highlight">四合一手动&电动系统</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year-circle">2013</div>
+                <div class="content-card">
+                    <div class="content-text">
+                        <span class="highlight">伽瑞窗饰公司与瑞翔机电公司合并经营</span>，研发<span class="highlight">通用50木百叶系统</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year-circle">2014</div>
+                <div class="content-card">
+                    <div class="content-text">
+                        研发<span class="highlight">35百叶自动下降系统</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year-circle">2016</div>
+                <div class="content-card">
+                    <div class="content-text">
+                        研发新<span class="highlight">30百叶系统&电动系统</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year-circle">2017</div>
+                <div class="content-card">
+                    <div class="content-text">
+                        研发<span class="highlight">70、80护罩自动上升系统</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year-circle">2018</div>
+                <div class="content-card">
+                    <div class="content-text">
+                        研发<span class="highlight">3801卷帘制头</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year-circle">2019</div>
+                <div class="content-card">
+                    <div class="content-text">
+                        研发<span class="highlight">户外天棚帘支架、中联座</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year-circle">2020</div>
+                <div class="content-card">
+                    <div class="content-text">
+                        研发<span class="highlight">38帘之美40、50、70、90第二代卷帘制头</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year-circle">2021</div>
+                <div class="content-card">
+                    <div class="content-text">
+                        研发<span class="highlight">43电动皇冠转轮配件</span>、<span class="highlight">电动开合帘静音吊轮</span>及<span class="highlight">电动卷帘静音安装码</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year-circle">2023</div>
+                <div class="content-card">
+                    <div class="content-text">
+                        研发<span class="highlight">43帘之涯第三代卷帘制头</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year-circle">2024</div>
+                <div class="content-card">
+                    <div class="content-text">
+                        研发<span class="highlight">56雅力士隐藏式顶装饰盖电动升降系统配件</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year-circle">2025</div>
+                <div class="content-card">
+                    <div class="content-text">
+                        <span class="highlight">手动窗饰配件独立经营，成立广东凯瑞窗饰科技有限公司</span>，研发<span class="highlight">38二代中联器、帘之美70新制尾</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+            <footer>
+        <div class="footer-navigation">
+            <!-- 公司信息 -->
+            <div class="footer-nav-section footer-company-info">
+                <h3>关于我们</h3>
+                <p>公司地址：广东省佛山市三水区云东海街道联信南路6号</p>
+                <p>电话：086-0757-87361868</p>
+                <p>邮箱：Sales@kareyclutch.com</p>
+                <p>网址：www.kareyclutch.com</p>
+            </div>
+
+            <!-- 产品中心 -->
+            <div class="footer-nav-section">
+                <h3>产品中心</h3>
+                <ul>
+                    <li><a href="manual-roll.html">手动卷帘系列</a></li>
+                    <li><a href="venetian-blind.html">百叶帘系列</a></li>
+                    <li><a href="roman-blind.html">罗马帘系列</a></li>
+                    <li><a href="motorized-curtain.html">电动开合帘系列</a></li>
+                    <li><a href="motorized-system.html">电动升降及电动卷帘系列</a></li>
+                    <li><a href="aluminum-tube.html">铝管系列</a></li>
+                </ul>
+            </div>
+
+            <!-- 技术研发 -->
+            <div class="footer-nav-section">
+                <h3>技术研发</h3>
+                <ul>
+                    <li><a href="about.html">研发实力</a></li>
+                    <li><a href="facility.html">专利产品</a></li>
+                    <li><a href="timeline.html">技术创新</a></li>
+                    <li><a href="cases.html">质量控制</a></li>
+                </ul>
+            </div>
+
+            <!-- 案例新闻 -->
+            <div class="footer-nav-section">
+                <h3>案例新闻</h3>
+                <ul>
+                    <li><a href="cases.html">案例展示</a></li>
+                    <li><a href="about.html">公司新闻</a></li>
+                    <li><a href="timeline.html">行业动态</a></li>
+                    <li><a href="contact.html">媒体</a></li>
+                </ul>
+            </div>
+
+            <!-- 联系我们 -->
+            <div class="footer-nav-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li><a href="contact.html">联系我们</a></li>
+                    <li><a href="contact.html">咨询</a></li>
+                    <li><a href="contact.html">留言</a></li>
+                </ul>
+            </div>
+
+            <!-- 关注我们 -->
+            <div class="footer-nav-section footer-social">
+                <h3>关注我们</h3>
+                <div class="footer-qr-codes">
+                    <div class="footer-qr-item">
+                        <img src="https://pic1.imgdb.cn/item/688dcc5f58cb8da5c8fd0e3f.jpg" alt="微信公众号">
+                        <span>微信公众号</span>
+                    </div>
+                    <div class="footer-qr-item">
+                        <img src="https://pic1.imgdb.cn/item/688dcc7d58cb8da5c8fd0e5c.jpg" alt="联系我们">
+                        <span>联系我们</span>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- 联系我们悬浮按钮 -->
+    <a href="contact.html" class="contact-float-btn" data-tooltip="联系我们">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+    </a>
+
+    <script src="global.js"></script>
+
+    <!-- 时间线动画脚本 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 观察器配置
+            const observerOptions = {
+                threshold: 0.3,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            // 创建观察器
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // 添加动画类
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+
+                        // 为年份圆圈添加特殊动画
+                        const yearCircle = entry.target.querySelector('.year-circle');
+                        if (yearCircle) {
+                            setTimeout(() => {
+                                yearCircle.style.transform = 'translateX(-50%) scale(1.1)';
+                                setTimeout(() => {
+                                    yearCircle.style.transform = 'translateX(-50%) scale(1)';
+                                }, 200);
+                            }, 300);
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            // 初始化时间线项目
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            timelineItems.forEach((item, index) => {
+                // 设置初始状态
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(50px)';
+                item.style.transition = 'all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                item.style.transitionDelay = `${index * 0.1}s`;
+
+                // 开始观察
+                observer.observe(item);
+            });
+
+            // 时间线进度指示器
+            function updateTimelineProgress() {
+                const timeline = document.querySelector('.timeline-line');
+                const timelineItems = document.querySelectorAll('.timeline-item');
+
+                if (!timeline || timelineItems.length === 0) return;
+
+                let visibleItems = 0;
+                timelineItems.forEach(item => {
+                    const rect = item.getBoundingClientRect();
+                    const windowHeight = window.innerHeight;
+
+                    if (rect.top < windowHeight * 0.8) {
+                        visibleItems++;
+                    }
+                });
+
+                const progress = (visibleItems / timelineItems.length) * 100;
+                timeline.style.background = `linear-gradient(180deg,
+                    #2c5f8d 0%,
+                    #4a90c2 ${progress}%,
+                    rgba(44, 95, 141, 0.3) ${progress}%,
+                    rgba(44, 95, 141, 0.1) 100%)`;
+            }
+
+            // 监听滚动事件
+            window.addEventListener('scroll', updateTimelineProgress);
+            updateTimelineProgress(); // 初始调用
+
+            // 平滑滚动到特定年份（如果URL包含锚点）
+            if (window.location.hash) {
+                const targetYear = window.location.hash.substring(1);
+                const targetElement = document.querySelector(`[data-year="${targetYear}"]`);
+                if (targetElement) {
+                    setTimeout(() => {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'center'
+                        });
+                    }, 500);
+                }
+            }
+        });
+
+        // 添加年份数据属性（用于锚点导航）
+        document.addEventListener('DOMContentLoaded', function() {
+            const yearCircles = document.querySelectorAll('.year-circle');
+            yearCircles.forEach(circle => {
+                const year = circle.textContent;
+                circle.closest('.timeline-item').setAttribute('data-year', year);
+            });
+        });
+    </script>
+</body>
+</html>

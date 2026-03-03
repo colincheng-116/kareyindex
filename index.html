@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>凯瑞窗饰-首页</title>
+    <link rel="stylesheet" href="global.css">
+    <!-- 首页专属样式 -->
+    <style>
+        /* 专业轮播图容器 */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            margin: 0;
+            overflow: hidden;
+            z-index: 1;
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .carousel-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 0%, rgba(44,95,141,0.1) 50%, transparent 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* 轮播图滑动区域 */
+        .carousel-slide {
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform;
+        }
+
+        /* 专业轮播图图片 */
+        .carousel-img {
+            width: 100%;
+            height: 800px;
+            object-fit: cover;
+            object-position: center;
+            flex-shrink: 0;
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            filter: brightness(0.9) contrast(1.05) saturate(1.1);
+        }
+
+        .carousel-img:hover {
+            filter: brightness(1) contrast(1.1) saturate(1.2);
+            transform: scale(1.02);
+        }
+
+        /* 图片叠加效果 */
+        .carousel-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(44,95,141,0.2) 0%,
+                transparent 30%,
+                transparent 70%,
+                rgba(44,95,141,0.1) 100%
+            );
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            pointer-events: none;
+        }
+
+        .carousel-container:hover .carousel-img::after {
+            opacity: 1;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 1024px) {
+            .carousel-img {
+                height: 650px;
+                object-fit: cover;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .carousel-img {
+                height: 550px;
+                object-fit: cover;
+            }
+
+            .carousel-img:hover {
+                transform: scale(1.01);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .carousel-img {
+                height: 450px;
+                object-fit: cover;
+            }
+        }
+
+        /* 专业轮播控制按钮 */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            color: rgba(255,255,255,0.9);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 10;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow:
+                0 8px 25px rgba(0,0,0,0.2),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.7;
+        }
+
+        .carousel-btn:hover {
+            background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.15) 100%);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-50%) scale(1.1);
+            box-shadow:
+                0 12px 35px rgba(0,0,0,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.3);
+            opacity: 1;
+            color: white;
+        }
+
+        .carousel-btn:active {
+            transform: translateY(-50%) scale(0.95);
+            box-shadow:
+                0 6px 20px rgba(0,0,0,0.2),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+
+        .prev-btn {
+            left: 30px;
+        }
+
+        .next-btn {
+            right: 30px;
+        }
+
+        /* 按钮图标优化 */
+        .carousel-btn::before {
+            content: '';
+            width: 12px;
+            height: 12px;
+            border: 2px solid currentColor;
+            border-right: none;
+            border-bottom: none;
+            transition: all 0.3s ease;
+        }
+
+        .prev-btn::before {
+            transform: rotate(-45deg);
+            margin-left: 3px;
+        }
+
+        .next-btn::before {
+            transform: rotate(135deg);
+            margin-right: 3px;
+        }
+
+        .carousel-btn:hover::before {
+            border-width: 3px;
+            transform: scale(1.1);
+        }
+
+        .prev-btn:hover::before {
+            transform: rotate(-45deg) scale(1.1);
+            margin-left: 3px;
+        }
+
+        .next-btn:hover::before {
+            transform: rotate(135deg) scale(1.1);
+            margin-right: 3px;
+        }
+
+        /* 轮播指示器 */
+        .carousel-indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+            background: rgba(0,0,0,0.3);
+            padding: 12px 20px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .carousel-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .carousel-indicator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .carousel-indicator.active {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.3);
+            border-color: white;
+        }
+
+        .carousel-indicator.active::before {
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-indicator:hover {
+            background: rgba(255,255,255,0.6);
+            transform: scale(1.2);
+        }
+
+        .carousel-indicator:hover::before {
+            width: 60%;
+            height: 60%;
+        }
+
+        /* 轮播图进度条 */
+        .carousel-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2c5f8d 0%, #4a90c2 100%);
+            z-index: 10;
+            transition: width 0.1s linear;
+            box-shadow: 0 0 10px rgba(44,95,141,0.5);
+        }
+
+        /* 轮播图标题叠加 */
+        .carousel-overlay {
+            position: absolute;
+            bottom: 80px;
+            left: 50px;
+            right: 50px;
+            color: white;
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .carousel-container:hover .carousel-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .carousel-title {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .carousel-subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.5);
+        }
+        /* 专业特色区域样式 */
+        .feature-container {
+            display: flex;
+            gap: 40px;
+            padding: 80px 8% 60px;
+            background: linear-gradient(135deg, #f8fafb 0%, #ffffff 50%, #f5f7fa 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(44,95,141,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(74,144,194,0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .feature-box {
+            flex: 1;
+            padding: 40px 35px 35px;
+            background: white;
+            border-radius: 20px;
+            box-shadow:
+                0 10px 30px rgba(0,0,0,0.08),
+                0 1px 8px rgba(0,0,0,0.02);
+            position: relative;
+            min-height: 320px;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow: hidden;
+            border: 1px solid rgba(44,95,141,0.08);
+        }
+
+        .feature-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2c5f8d 0%, #4a90c2 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .feature-box:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-box:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow:
+                0 20px 40px rgba(0,0,0,0.12),
+                0 8px 16px rgba(44,95,141,0.1);
+            border-color: rgba(44,95,141,0.15);
+        }
+
+        /* 图标容器 */
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #2c5f8d 0%, #4a90c2 100%);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 8px 20px rgba(44,95,141,0.2);
+        }
+
+        .feature-icon::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 100%);
+            border-radius: 18px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-box:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 25px rgba(44,95,141,0.3);
+        }
+
+        .feature-box:hover .feature-icon::before {
+            opacity: 1;
+        }
+
+        .feature-icon svg {
+            width: 36px;
+            height: 36px;
+            fill: white;
+            transition: all 0.3s ease;
+        }
+
+        .feature-box:hover .feature-icon svg {
+            transform: scale(1.1);
+        }
+
+        .feature-box h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.7em;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .feature-box h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #2c5f8d 0%, #4a90c2 100%);
+            border-radius: 3px;
+            transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .feature-box:hover h3::after {
+            width: 80px;
+        }
+
+        .feature-box p {
+            color: #5a6c7d;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            font-size: 1.05em;
+            font-weight: 400;
+            letter-spacing: 0.2px;
+        }
+
+        .feature-link {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            color: #2c5f8d;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            padding: 12px 20px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, rgba(44,95,141,0.08) 0%, rgba(74,144,194,0.08) 100%);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .feature-link:hover::before {
+            left: 100%;
+        }
+
+        .feature-link:hover {
+            color: white;
+            background: linear-gradient(135deg, #2c5f8d 0%, #4a90c2 100%);
+            transform: translateX(5px) translateY(-2px);
+            box-shadow: 0 8px 20px rgba(44,95,141,0.3);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+/* 移动端轮播图优化 */
+@media (max-width: 1024px) {
+    .carousel-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .prev-btn { left: 20px; }
+    .next-btn { right: 20px; }
+
+    .carousel-overlay {
+        bottom: 60px;
+        left: 30px;
+        right: 30px;
+    }
+
+    .carousel-title {
+        font-size: 2em;
+    }
+
+    .carousel-subtitle {
+        font-size: 1.1em;
+    }
+}
+
+@media (max-width: 768px) {
+    .carousel-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+        opacity: 0.8;
+    }
+
+    .prev-btn { left: 15px; }
+    .next-btn { right: 15px; }
+
+    .carousel-indicators {
+        bottom: 20px;
+        padding: 8px 15px;
+        gap: 8px;
+    }
+
+    .carousel-indicator {
+        width: 8px;
+        height: 8px;
+    }
+
+    .carousel-overlay {
+        bottom: 50px;
+        left: 20px;
+        right: 20px;
+    }
+
+    .carousel-title {
+        font-size: 1.5em;
+        margin-bottom: 5px;
+    }
+
+    .carousel-subtitle {
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 480px) {
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .prev-btn { left: 10px; }
+    .next-btn { right: 10px; }
+
+    .carousel-indicators {
+        bottom: 15px;
+        padding: 6px 12px;
+        gap: 6px;
+    }
+
+    .carousel-indicator {
+        width: 6px;
+        height: 6px;
+    }
+
+    .carousel-overlay {
+        display: none; /* 小屏幕隐藏文字叠加 */
+    }
+}
+    .feature-container {
+        flex-direction: column;
+        padding: 50px 5% 40px;
+        gap: 30px;
+    }
+
+    .feature-box {
+        min-height: auto;
+        padding: 30px 25px 25px;
+    }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 20px;
+    }
+
+    .feature-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .feature-box h3 {
+        font-size: 1.5em;
+        margin-bottom: 15px;
+    }
+
+    .feature-box p {
+        font-size: 1em;
+        margin-bottom: 45px;
+        line-height: 1.7;
+    }
+
+    .feature-link {
+        bottom: 20px;
+        right: 20px;
+        padding: 10px 16px;
+        font-size: 1em;
+    }
+
+        
+    </style>
+</head>
+<body>
+    <!-- 保留的页眉 -->
+    <header>
+        <div class="header-left">
+            <img src="https://pic1.imgdb.cn/item/6881f8e858cb8da5c8d57eac.png" alt="公司logo" class="logo">
+            <h1 class="company-name">广东凯瑞窗饰科技有限公司</h1>
+        </div>
+
+        <div class="header-right">
+            <!-- 语言选择器 -->
+            <div class="language-selector">
+                <div class="language-toggle">
+                    <svg class="language-icon" viewBox="0 0 24 24">
+                        <path d="M12.87,15.07L10.33,12.56L10.36,12.53C12.1,10.59 13.34,8.36 14.07,6H17V4H10V2H8V4H1V6H12.17C11.5,7.92 10.44,9.75 9,11.35C8.07,10.32 7.3,9.19 6.69,8H4.69C5.42,9.63 6.42,11.17 7.67,12.56L2.58,17.58L4,19L9,14L12.11,17.11L12.87,15.07ZM18.5,10H16.5L12,22H14L15.12,19H19.87L21,22H23L18.5,10ZM15.88,17L17.5,12.67L19.12,17H15.88Z"/>
+                    </svg>
+                    <span>中文</span>
+                </div>
+                <div class="language-dropdown">
+                    <a href="index.html" class="language-option active">
+                        <img src="https://flagcdn.com/w40/cn.png" alt="中文" class="flag-icon">
+                        <span>中文</span>
+                    </a>
+                    <a href="index_EN.html" class="language-option">
+                        <img src="https://flagcdn.com/w40/us.png" alt="English" class="flag-icon">
+                        <span>English</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <nav class="nav-links">
+                <a href="index.html">首页</a>
+
+                <div class="nav-item">
+                    <a href="products.html" class="dropdown-trigger">产品中心 ▼</a>
+                    <div class="dropdown-content">
+                        <a href="manual-roll.html">手动卷帘系列</a>
+                        <a href="venetian-blind.html">百叶帘系列</a>
+                        <a href="roman-blind.html">罗马帘系列</a>
+                        <a href="motorized-curtain.html">电动开合帘系列</a>
+                        <a href="motorized-system.html">电动升降及电动卷帘系列</a>
+                        <a href="aluminum-tube.html">铝管系列</a>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="about.html" class="dropdown-trigger">关于我们 ▼</a>
+                    <div class="dropdown-content">
+                        <a href="about.html">公司简介</a>
+                        <a href="timeline.html">时间历程</a>
+                        <a href="facility.html">制造车间</a>
+                        <a href="cases.html">合作案例</a>
+                    </div>
+                </div>
+
+                <a href="contact.html">联系我们</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 专业轮播图 -->
+    <div class="carousel-container">
+        <div class="carousel-slide">
+            <img src="https://pic.imgdd.cc/item/688d8724abb08ec37a93b998.jpg" alt="专业窗饰解决方案" class="carousel-img">
+            <!-- <img src="https://pic.imgdd.cc/item/688d86dfabb08ec37a93b893.jpg" alt="高品质制造工艺" class="carousel-img"> -->
+            <img src="https://pic.imgdd.cc/item/688d86fcabb08ec37a93b901.jpg" alt="创新产品设计" class="carousel-img">
+            <img src="https://pic.imgdd.cc/item/688d86f9abb08ec37a93b8ee.jpg" alt="全球服务网络" class="carousel-img">
+            <img src="https://pic.imgdd.cc/item/688d86f6abb08ec37a93b8e5.jpg" alt="行业领先技术" class="carousel-img">
+            <!-- <img src="https://pic.imgdd.cc/item/688d86edabb08ec37a93b8cc.jpg" alt="智能化升级" class="carousel-img"> -->
+            <img src="https://pic.imgdd.cc/item/688d8727abb08ec37a93b9a5.jpg" alt="品质保证" class="carousel-img">
+        </div>
+
+        <button class="carousel-btn prev-btn"></button>
+        <button class="carousel-btn next-btn"></button>
+
+        <div class="carousel-indicators">
+            <div class="carousel-indicator active" data-slide="0"></div>
+            <div class="carousel-indicator" data-slide="1"></div>
+            <div class="carousel-indicator" data-slide="2"></div>
+            <div class="carousel-indicator" data-slide="3"></div>
+            <div class="carousel-indicator" data-slide="4"></div>
+            <div class="carousel-indicator" data-slide="5"></div>
+            <div class="carousel-indicator" data-slide="6"></div>
+        </div>
+
+        <div class="carousel-progress"></div>
+
+        <div class="carousel-overlay">
+            <div class="carousel-title">专业窗饰解决方案</div>
+            <div class="carousel-subtitle">近二十年行业深耕 · 全球品质服务 · 创新驱动发展</div>
+        </div>
+    </div>
+
+    <div class="feature-container">
+        <div class="feature-box">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 1H5C3.89 1 3 1.89 3 3V21C3 22.11 3.89 23 5 23H19C20.11 23 21 22.11 21 21V9M19 21H5V3H13V9H19Z"/>
+                </svg>
+            </div>
+            <h3>公司简介</h3>
+            <p>凯瑞窗饰创建于 2006 年，2025 年注册为广东凯瑞窗饰科技有限公司，深耕窗饰制品领域近二十余载，是一家集研发、生产、销售于一体的现代化企业。公司始终秉持“品质为本，创新为魂”的经营理念，专注于为全球客户提供高品质、多样化的窗帘配件解决方案，致力于成为行业信赖的标杆品牌。</p>
+            <a href="about.html" class="feature-link">了解更多 ›</a>
+        </div>
+        <div class="feature-box">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3M19 19H5V5H19V19M17 12H15V17H13V12H11V17H9V12H7V10H17V12Z"/>
+                </svg>
+            </div>
+            <h3>合作案例</h3>
+            <p><strong>大兴国际机场</strong> - 百叶帘系统<br>
+               <strong>星河湾总部</strong> - 卷帘、罗马帘<br>
+               <strong>华为松山湖园区</strong> - 电动卷帘系统<br>
+               <strong>北京小米汽车工厂</strong> - 电动艺术罗马帘<br>
+               <strong>万科集团总部</strong> - 智能遮阳系统<br>
+               <strong>腾讯滨海大厦</strong> - 定制窗饰解决方案</p>
+            <a href="cases.html" class="feature-link">查看案例 ›</a>
+        </div>
+        <div class="feature-box">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z"/>
+                </svg>
+            </div>
+            <h3>产品中心</h3>
+            <p><strong>手动卷帘系列</strong> - 经典实用，操作简便<br>
+               <strong>百叶帘系列</strong> - 光线调节，美观大方<br>
+               <strong>罗马帘系列</strong> - 优雅时尚，层次丰富<br>
+               <strong>电动开合帘系列</strong> - 智能控制，便捷舒适<br>
+               <strong>电动升降系列</strong> - 精准定位，静音运行<br>
+               <strong>铝管系列</strong> - 耐用稳固，工业级品质</p>
+            <a href="products.html" class="feature-link">浏览产品 ›</a>
+        </div>
+    </div>
+    
+
+    <!-- 页脚 -->
+        <footer>
+        <div class="footer-navigation">
+            <!-- 公司信息 -->
+            <div class="footer-nav-section footer-company-info">
+                <h3>关于我们</h3>
+                <p>公司地址：广东省佛山市三水区云东海街道联信南路6号</p>
+                <p>电话：086-0757-87361868</p>
+                <p>邮箱：Sales@kareyclutch.com</p>
+                <p>网址：www.kareyclutch.com</p>
+            </div>
+
+            <!-- 产品中心 -->
+            <div class="footer-nav-section">
+                <h3>产品中心</h3>
+                <ul>
+                    <li><a href="manual-roll.html">手动卷帘系列</a></li>
+                    <li><a href="venetian-blind.html">百叶帘系列</a></li>
+                    <li><a href="roman-blind.html">罗马帘系列</a></li>
+                    <li><a href="motorized-curtain.html">电动开合帘系列</a></li>
+                    <li><a href="motorized-system.html">电动升降及电动卷帘系列</a></li>
+                    <li><a href="aluminum-tube.html">铝管系列</a></li>
+                </ul>
+            </div>
+
+            <!-- 技术研发 -->
+            <div class="footer-nav-section">
+                <h3>技术研发</h3>
+                <ul>
+                    <li><a href="about.html">研发实力</a></li>
+                    <li><a href="facility.html">专利产品</a></li>
+                    <li><a href="timeline.html">技术创新</a></li>
+                    <li><a href="cases.html">质量控制</a></li>
+                </ul>
+            </div>
+
+            <!-- 案例新闻 -->
+            <div class="footer-nav-section">
+                <h3>案例新闻</h3>
+                <ul>
+                    <li><a href="cases.html">案例展示</a></li>
+                    <li><a href="about.html">公司新闻</a></li>
+                    <li><a href="timeline.html">行业动态</a></li>
+                    <li><a href="contact.html">媒体</a></li>
+                </ul>
+            </div>
+
+            <!-- 联系我们 -->
+            <div class="footer-nav-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li><a href="contact.html">联系我们</a></li>
+                    <li><a href="contact.html">咨询</a></li>
+                    <li><a href="contact.html">留言</a></li>
+                </ul>
+            </div>
+
+            <!-- 关注我们 -->
+            <div class="footer-nav-section footer-social">
+                <h3>关注我们</h3>
+                <div class="footer-qr-codes">
+                    <div class="footer-qr-item">
+                        <img src="https://pic1.imgdb.cn/item/688dcc5f58cb8da5c8fd0e3f.jpg" alt="微信公众号">
+                        <span>微信公众号</span>
+                    </div>
+                    <div class="footer-qr-item">
+                        <img src="https://pic1.imgdb.cn/item/688dcc7d58cb8da5c8fd0e5c.jpg" alt="联系我们">
+                        <span>联系我们</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 保留的悬浮按钮 -->
+
+
+    <!-- 联系我们悬浮按钮 -->
+    <a href="contact.html" class="contact-float-btn" data-tooltip="联系我们">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+    </a>
+
+    <script src="global.js"></script>
+
+    <!-- 首页专属脚本 -->
+    <script>
+        // 专业轮播图逻辑
+        document.addEventListener('DOMContentLoaded', () => {
+            const slide = document.querySelector('.carousel-slide');
+            const images = document.querySelectorAll('.carousel-img');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            const indicators = document.querySelectorAll('.carousel-indicator');
+            const progress = document.querySelector('.carousel-progress');
+            const overlay = document.querySelector('.carousel-overlay');
+            const titles = [
+                "专业窗饰解决方案",
+                "高品质制造工艺",
+                "创新产品设计",
+                "全球服务网络",
+                "行业领先技术",
+                "智能化升级",
+                "品质保证"
+            ];
+            const subtitles = [
+                "近二十年行业深耕 · 全球品质服务 · 创新驱动发展",
+                "严格品控标准 · 先进生产设备 · 精益求精",
+                "多项专利技术 · 环保材料应用 · 智能化升级",
+                "覆盖30多个国家 · 快速响应机制 · 本地化支持",
+                "研发团队支持 · 行业标准引领 · 数字化转型",
+                "物联网技术 · 智能控制系统 · 未来生活体验",
+                "ISO认证体系 · 全程质量监控 · 客户满意保障"
+            ];
+
+            let counter = 0;
+            let slideWidth = images[0].clientWidth;
+            let autoPlayDuration = 6000; // 6秒切换一次
+            let progressInterval;
+            let autoPlay;
+
+            // 更新轮播图状态
+            function updateCarousel() {
+                // 更新轮播位置
+                slide.style.transform = `translateX(-${slideWidth * counter}px)`;
+
+                // 更新指示器状态
+                indicators.forEach((indicator, index) => {
+                    indicator.classList.toggle('active', index === counter);
+                });
+
+                // 更新叠加文字
+                if (overlay) {
+                    const title = overlay.querySelector('.carousel-title');
+                    const subtitle = overlay.querySelector('.carousel-subtitle');
+
+                    if (title && subtitle) {
+                        title.textContent = titles[counter];
+                        subtitle.textContent = subtitles[counter];
+                    }
+                }
+
+                // 重置并启动进度条
+                resetProgress();
+            }
+
+            // 进度条动画
+            function resetProgress() {
+                if (progress) {
+                    progress.style.width = '0%';
+                    clearInterval(progressInterval);
+
+                    let width = 0;
+                    const increment = 100 / (autoPlayDuration / 20); // 每20ms增加的百分比
+
+                    progressInterval = setInterval(() => {
+                        width += increment;
+                        progress.style.width = `${width}%`;
+
+                        if (width >= 100) {
+                            clearInterval(progressInterval);
+                        }
+                    }, 20);
+                }
+            }
+
+            // 下一张轮播图
+            function nextSlide() {
+                counter = counter >= images.length - 1 ? 0 : counter + 1;
+                updateCarousel();
+            }
+
+            // 上一张轮播图
+            function prevSlide() {
+                counter = counter <= 0 ? images.length - 1 : counter - 1;
+                updateCarousel();
+            }
+
+            // 跳转到指定轮播图
+            function goToSlide(index) {
+                counter = index;
+                updateCarousel();
+            }
+
+            // 启动自动播放
+            function startAutoPlay() {
+                clearInterval(autoPlay);
+                resetProgress();
+
+                autoPlay = setInterval(() => {
+                    nextSlide();
+                }, autoPlayDuration);
+            }
+
+            // 停止自动播放
+            function stopAutoPlay() {
+                clearInterval(autoPlay);
+                clearInterval(progressInterval);
+            }
+
+            // 初始化轮播图
+            function initCarousel() {
+                // 按钮点击事件
+                nextBtn.addEventListener('click', () => {
+                    nextSlide();
+                    stopAutoPlay();
+                    startAutoPlay();
+                });
+
+                prevBtn.addEventListener('click', () => {
+                    prevSlide();
+                    stopAutoPlay();
+                    startAutoPlay();
+                });
+
+                // 指示器点击事件
+                indicators.forEach((indicator, index) => {
+                    indicator.addEventListener('click', () => {
+                        goToSlide(index);
+                        stopAutoPlay();
+                        startAutoPlay();
+                    });
+                });
+
+                // 窗口尺寸变化监听
+                window.addEventListener('resize', () => {
+                    slideWidth = images[0].clientWidth;
+                    slide.style.transform = `translateX(-${slideWidth * counter}px)`;
+                });
+
+                // 悬停暂停功能
+                document.querySelector('.carousel-container').addEventListener('mouseenter', () => {
+                    stopAutoPlay();
+                });
+
+                document.querySelector('.carousel-container').addEventListener('mouseleave', () => {
+                    startAutoPlay();
+                });
+
+                // 触摸事件支持
+                let touchStartX = 0;
+                let touchEndX = 0;
+
+                slide.addEventListener('touchstart', (e) => {
+                    touchStartX = e.touches[0].clientX;
+                    stopAutoPlay();
+                }, { passive: true });
+
+                slide.addEventListener('touchmove', (e) => {
+                    touchEndX = e.touches[0].clientX;
+                }, { passive: true });
+
+                slide.addEventListener('touchend', () => {
+                    const threshold = 100; // 滑动阈值
+                    const diff = touchStartX - touchEndX;
+
+                    if (Math.abs(diff) > threshold) {
+                        if (diff > 0) {
+                            nextSlide(); // 向左滑动，下一张
+                        } else {
+                            prevSlide(); // 向右滑动，上一张
+                        }
+                    }
+
+                    startAutoPlay();
+                }, { passive: true });
+
+                // 键盘导航支持
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowLeft') {
+                        prevSlide();
+                        stopAutoPlay();
+                        startAutoPlay();
+                    } else if (e.key === 'ArrowRight') {
+                        nextSlide();
+                        stopAutoPlay();
+                        startAutoPlay();
+                    }
+                });
+
+                // 初始化进度条和自动播放
+                updateCarousel();
+                startAutoPlay();
+            }
+
+            // 启动轮播图
+            initCarousel();
+        });
+    </script>
+</body>
+</html>

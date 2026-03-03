@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电动系统系列 - 广东凯瑞窗饰科技有限公司</title>
+    <link rel="stylesheet" href="global.css">
+    <style>
+        /* 滚动式图片轮播样式 */
+        .product-container {
+            background: #f8f9fa;
+            padding: 40px 0;
+        }
+
+        .carousel-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            padding: 0 60px;
+        }
+
+        .carousel-wrapper {
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .carousel-img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .carousel-slide:hover .carousel-img {
+            transform: scale(1.02);
+        }
+
+        /* 专业预览大图界面 */
+        .preview-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); display: none; z-index: 3000; opacity: 0; transition: opacity 0.4s ease; }
+        .preview-overlay.active { display: block; opacity: 1; }
+        .preview-container { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; }
+        .preview-main { position: relative; max-width: 80%; max-height: 80%; display: flex; align-items: center; justify-content: center; }
+        .preview-image { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); transition: transform 0.2s ease; cursor: grab; user-select: none; -webkit-user-drag: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; touch-action: none; }
+        .preview-image.grabbing { cursor: grabbing; transition: none; }
+        .preview-image.zoomed { cursor: grab; }
+        .preview-image.zoomed.grabbing { cursor: grabbing; }
+        .preview-controls { position: absolute; top: 30px; right: 30px; display: flex; gap: 15px; z-index: 3001; }
+        .preview-btn { width: 50px; height: 50px; background: rgba(0, 0, 0, 0.8); border: 2px solid rgba(255, 255, 255, 0.9); border-radius: 50%; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; backdrop-filter: blur(10px); font-size: 18px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
+        .preview-btn:hover { background: rgba(0, 0, 0, 0.9); border-color: white; transform: scale(1.1); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4); }
+        .preview-btn.close::before, .preview-btn.close::after { content: ''; position: absolute; width: 20px; height: 2px; background: white; border-radius: 1px; }
+        .preview-btn.close::before { transform: rotate(45deg); }
+        .preview-btn.close::after { transform: rotate(-45deg); }
+        .preview-btn.fullscreen::before { content: '⛶'; font-size: 16px; }
+        .preview-btn.zoom-in::before { content: '+'; font-size: 24px; font-weight: bold; }
+        .preview-btn.zoom-out::before { content: '−'; font-size: 24px; font-weight: bold; }
+        .preview-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 60px; height: 60px; background: rgba(0, 0, 0, 0.8); border: 2px solid rgba(255, 255, 255, 0.9); border-radius: 50%; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; backdrop-filter: blur(10px); z-index: 3001; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
+        .preview-nav:hover { background: rgba(0, 0, 0, 0.9); border-color: white; transform: translateY(-50%) scale(1.1); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4); }
+        .preview-nav.prev { left: 30px; }
+        .preview-nav.next { right: 30px; }
+        .preview-nav::before { content: ''; width: 15px; height: 15px; border: 2px solid white; border-right: none; border-bottom: none; }
+        .preview-nav.prev::before { transform: rotate(-45deg); margin-left: 3px; }
+        .preview-nav.next::before { transform: rotate(135deg); margin-right: 3px; }
+        .preview-info { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; padding: 40px 30px 20px; transform: translateY(100%); transition: transform 0.3s ease; }
+        .preview-overlay:hover .preview-info { transform: translateY(0); }
+        .preview-title { font-size: 1.4em; font-weight: 600; margin-bottom: 8px; }
+        .preview-description { font-size: 1em; opacity: 0.9; line-height: 1.5; }
+        .preview-counter { position: absolute; top: 30px; left: 30px; color: white; background: rgba(0, 0, 0, 0.8); border: 2px solid rgba(255, 255, 255, 0.9); padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: 600; backdrop-filter: blur(10px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
+
+        @media (max-width: 768px) {
+            .preview-main { max-width: 100%; max-height: 75%; padding: 0 10px; }
+            .preview-controls { top: 15px; right: 15px; gap: 8px; }
+            .preview-btn { width: 42px; height: 42px; font-size: 14px; background: rgba(0, 0, 0, 0.85); border: 2px solid rgba(255, 255, 255, 0.9); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4); }
+            .preview-nav { width: 55px; height: 55px; background: rgba(0, 0, 0, 0.85); border: 2px solid rgba(255, 255, 255, 0.9); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4); }
+            .preview-nav.prev { left: 15px; }
+            .preview-nav.next { right: 15px; }
+            .preview-counter { top: 15px; left: 15px; font-size: 12px; padding: 6px 10px; background: rgba(0, 0, 0, 0.85); border: 2px solid rgba(255, 255, 255, 0.9); font-weight: 600; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4); }
+            .preview-info { padding: 25px 15px 15px; }
+            .preview-title { font-size: 1.1em; }
+            .preview-description { font-size: 0.85em; }
+        }
+
+        @media (max-width: 480px) {
+            .preview-controls { top: 10px; right: 10px; gap: 6px; }
+            .preview-btn { width: 38px; height: 38px; font-size: 12px; background: rgba(0, 0, 0, 0.9); border: 2px solid white; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
+            .preview-nav { width: 50px; height: 50px; background: rgba(0, 0, 0, 0.9); border: 2px solid white; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
+            .preview-nav.prev { left: 10px; }
+            .preview-nav.next { right: 10px; }
+            .preview-counter { top: 10px; left: 10px; font-size: 11px; padding: 5px 8px; background: rgba(0, 0, 0, 0.9); border: 2px solid white; font-weight: 600; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
+        }
+
+        /* 轮播控制按钮 */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #333;
+            transition: all 0.3s ease;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .carousel-btn:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .carousel-btn.prev {
+            left: 10px;
+        }
+
+        .carousel-btn.next {
+            right: 10px;
+        }
+
+        .carousel-btn::before {
+            content: '';
+            width: 12px;
+            height: 12px;
+            border: 2px solid #333;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .carousel-btn.prev::before {
+            transform: rotate(-45deg);
+            margin-left: 3px;
+        }
+
+        .carousel-btn.next::before {
+            transform: rotate(135deg);
+            margin-right: 3px;
+        }
+
+        /* 轮播指示器 */
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: #2c5f8d;
+            transform: scale(1.2);
+        }
+
+        .indicator:hover {
+            background: #2c5f8d;
+            opacity: 0.8;
+        }
+
+        /* 专业预览大图界面 */
+        .preview-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            z-index: 3000;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .preview-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .preview-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .preview-main {
+            position: relative;
+            max-width: 80%;
+            max-height: 80%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .preview-image.grabbing {
+            cursor: grabbing;
+            transition: none;
+        }
+
+        .preview-image.zoomed {
+            cursor: grab;
+        }
+
+        .preview-image.zoomed.grabbing {
+            cursor: grabbing;
+        }
+
+
+
+        /* 预览导航 */
+        .preview-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 3001;
+        }
+
+        .preview-nav:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .preview-nav.prev {
+            left: 30px;
+        }
+
+        .preview-nav.next {
+            right: 30px;
+        }
+
+        .preview-nav::before {
+            content: '';
+            width: 15px;
+            height: 15px;
+            border: 2px solid white;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .preview-nav.prev::before {
+            transform: rotate(-45deg);
+            margin-left: 3px;
+        }
+
+        .preview-nav.next::before {
+            transform: rotate(135deg);
+            margin-right: 3px;
+        }
+
+        /* 预览信息面板 */
+        .preview-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 40px 30px 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .preview-overlay:hover .preview-info {
+            transform: translateY(0);
+        }
+
+        .preview-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .preview-description {
+            font-size: 1em;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .preview-counter {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: white;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+        }
+        /* 移动端优化 */
+        @media (max-width: 768px) {
+            .product-container {
+                padding: 20px 0;
+            }
+
+            .carousel-container {
+                padding: 0 15px;
+            }
+
+            .carousel-wrapper {
+                border-radius: 8px;
+            }
+
+            .carousel-img {
+                height: 250px;
+            }
+
+            .carousel-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+                background: rgba(255, 255, 255, 0.95);
+            }
+
+            .carousel-btn.prev {
+                left: 8px;
+            }
+
+            .carousel-btn.next {
+                right: 8px;
+            }
+
+            .carousel-btn::before {
+                width: 10px;
+                height: 10px;
+            }
+
+            .carousel-indicators {
+                margin-top: 20px;
+                gap: 10px;
+            }
+
+            .indicator {
+                width: 10px;
+                height: 10px;
+            }
+
+            /* 预览界面移动端优化 */
+            .preview-main {
+                max-width: 100%;
+                max-height: 75%;
+                padding: 0 10px;
+            }
+
+            .preview-controls {
+                top: 15px;
+                right: 15px;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+
+
+            .preview-nav {
+                width: 55px;
+                height: 55px;
+                background: rgba(0, 0, 0, 0.7);
+                border: 1px solid rgba(255, 255, 255, 0.3);
+            }
+
+            .preview-nav:hover {
+                background: rgba(0, 0, 0, 0.8);
+                transform: translateY(-50%) scale(1.05);
+            }
+
+            .preview-nav.prev {
+                left: 15px;
+            }
+
+            .preview-nav.next {
+                right: 15px;
+            }
+
+            .preview-nav::before {
+                width: 12px;
+                height: 12px;
+            }
+
+            .preview-counter {
+                top: 15px;
+                left: 15px;
+                font-size: 12px;
+                padding: 6px 10px;
+                background: rgba(0, 0, 0, 0.7);
+                border: 1px solid rgba(255, 255, 255, 0.3);
+            }
+
+            .preview-info {
+                padding: 25px 15px 15px;
+                background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            }
+
+            .preview-title {
+                font-size: 1.1em;
+                margin-bottom: 6px;
+            }
+
+            .preview-description {
+                font-size: 0.85em;
+                line-height: 1.4;
+            }
+
+            /* 触摸优化 */
+            .preview-image {
+                touch-action: pan-x pan-y pinch-zoom;
+            }
+        }
+
+        /* 小屏手机优化 */
+        @media (max-width: 480px) {
+            .carousel-container {
+                padding: 0 10px;
+            }
+
+            .carousel-img {
+                height: 200px;
+            }
+
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+
+            .carousel-btn.prev {
+                left: 5px;
+            }
+
+            .carousel-btn.next {
+                right: 5px;
+            }
+
+            .carousel-indicators {
+                margin-top: 15px;
+                gap: 8px;
+            }
+
+            .indicator {
+                width: 8px;
+                height: 8px;
+            }
+
+            .preview-controls {
+                top: 10px;
+                right: 10px;
+                gap: 6px;
+            }
+
+
+
+            .preview-nav {
+                width: 50px;
+                height: 50px;
+            }
+
+            .preview-nav.prev {
+                left: 10px;
+            }
+
+            .preview-nav.next {
+                right: 10px;
+            }
+
+            .preview-counter {
+                top: 10px;
+                left: 10px;
+                font-size: 11px;
+                padding: 5px 8px;
+            }
+
+            .preview-info {
+                padding: 20px 12px 12px;
+            }
+
+            .preview-title {
+                font-size: 1em;
+            }
+
+            .preview-description {
+                font-size: 0.8em;
+            }
+        }
+
+        /* 平板横屏优化 */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .carousel-container {
+                padding: 0 40px;
+            }
+
+            .carousel-img {
+                height: 400px;
+            }
+
+            .carousel-btn {
+                width: 55px;
+                height: 55px;
+            }
+
+            .carousel-btn.prev {
+                left: 15px;
+            }
+
+            .carousel-btn.next {
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <img src="https://pic1.imgdb.cn/item/6881f8e858cb8da5c8d57eac.png" alt="公司logo" class="logo">
+            <h1 class="company-name">广东凯瑞窗饰科技有限公司</h1>
+        </div>
+
+        <div class="header-right">
+            <!-- 语言选择器 -->
+            <div class="language-selector">
+                <div class="language-toggle">
+                    <svg class="language-icon" viewBox="0 0 24 24">
+                        <path d="M12.87,15.07L10.33,12.56L10.36,12.53C12.1,10.59 13.34,8.36 14.07,6H17V4H10V2H8V4H1V6H12.17C11.5,7.92 10.44,9.75 9,11.35C8.07,10.32 7.3,9.19 6.69,8H4.69C5.42,9.63 6.42,11.17 7.67,12.56L2.58,17.58L4,19L9,14L12.11,17.11L12.87,15.07ZM18.5,10H16.5L12,22H14L15.12,19H19.87L21,22H23L18.5,10ZM15.88,17L17.5,12.67L19.12,17H15.88Z"/>
+                    </svg>
+                    <span>中文</span>
+                </div>
+                <div class="language-dropdown">
+                    <a href="motorized-system.html" class="language-option active">
+                        <img src="https://flagcdn.com/w40/cn.png" alt="中文" class="flag-icon">
+                        <span>中文</span>
+                    </a>
+                    <a href="motorized-system_EN.html" class="language-option">
+                        <img src="https://flagcdn.com/w40/us.png" alt="English" class="flag-icon">
+                        <span>English</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <nav class="nav-links">
+            <a href="index.html">首页</a>
+
+            <div class="nav-item">
+                <a href="products.html" class="dropdown-trigger">产品中心 ▼</a>
+                <div class="dropdown-content">
+                    <a href="manual-roll.html">手动卷帘系列</a>
+                    <a href="venetian-blind.html">百叶帘系列</a>
+                    <a href="roman-blind.html">罗马帘系列</a>
+                    <a href="motorized-curtain.html">电动窗帘系列</a>
+                    <a href="motorized-system.html">电动系统系列</a>
+                    <a href="aluminum-tube.html">铝管系列</a>
+                </div>
+            </div>
+
+            <div class="nav-item">
+                <a href="about.html" class="dropdown-trigger">关于我们 ▼</a>
+                <div class="dropdown-content">
+                    <a href="about.html">公司简介</a>
+                    <a href="timeline.html">时间历程</a>
+                    <a href="facility.html">制造车间</a>
+                    <a href="cases.html">合作案例</a>
+                </div>
+            </div>
+
+            <a href="contact.html">联系我们</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="banner-container">
+        <img src="https://pic1.imgdb.cn/item/683019f458cb8da5c809cbd4.jpg" alt="电动系统系列banner" class="banner-image">
+        <h1 class="banner-text">电动系统系列</h1>
+    </div>
+
+    <nav class="sub-nav">
+        <a href="manual-roll.html">手动卷帘系列</a>
+        <a href="venetian-blind.html">百叶帘系列</a>
+        <a href="roman-blind.html">罗马帘系列</a>
+        <a href="motorized-curtain.html">电动窗帘系列</a>
+        <a href="motorized-system.html">电动系统系列</a>
+        <a href="aluminum-tube.html">铝管系列</a>
+    </nav>
+
+    <div class="product-container">
+        <div class="carousel-container">
+            <div class="carousel-wrapper">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-slide" data-index="0">
+                        <img src="https://pic.imgdd.cc/item/68679277535a7ba5d2a64ded.jpg" alt="电动系统产品" class="carousel-img">
+                    </div>
+                    <div class="carousel-slide" data-index="1">
+                        <img src="https://pic.imgdd.cc/item/686792c8535a7ba5d2a64e03.jpg" alt="电动系统产品" class="carousel-img">
+                    </div>
+                    <div class="carousel-slide" data-index="2">
+                        <img src="https://pic.imgdd.cc/item/686792c6535a7ba5d2a64e01.jpg" alt="电动系统产品" class="carousel-img">
+                    </div>
+                    <div class="carousel-slide" data-index="3">
+                        <img src="https://pic.imgdd.cc/item/686792c5535a7ba5d2a64dff.jpg" alt="电动系统产品" class="carousel-img">
+                    </div>
+                    <div class="carousel-slide" data-index="4">
+                        <img src="https://pic.imgdd.cc/item/68679277535a7ba5d2a64deb.jpg" alt="电动系统产品" class="carousel-img">
+                    </div>
+                    <div class="carousel-slide" data-index="5">
+                        <img src="https://pic.imgdd.cc/item/68679277535a7ba5d2a64dec.jpg" alt="电动系统产品" class="carousel-img">
+                    </div>
+                    <div class="carousel-slide" data-index="6">
+                        <img src="https://pic.imgdd.cc/item/68679276535a7ba5d2a64dea.jpg" alt="电动系统产品" class="carousel-img">
+                    </div>
+                    <div class="carousel-slide" data-index="7">
+                        <img src="https://pic.imgdd.cc/item/686792c5535a7ba5d2a64e00.jpg" alt="电动系统产品" class="carousel-img">
+                    </div>
+                </div>
+
+                <button class="carousel-btn prev" id="prevBtn"></button>
+                <button class="carousel-btn next" id="nextBtn"></button>
+            </div>
+
+            <div class="carousel-indicators" id="indicators"></div>
+        </div>
+    </div>
+
+    <!-- 专业预览大图界面 -->
+    <div class="preview-overlay" id="previewOverlay">
+        <div class="preview-container">
+            <div class="preview-counter" id="previewCounter">1 / 22</div>
+
+            <div class="preview-controls">
+                <button class="preview-btn zoom-out" id="zoomOutBtn"></button>
+                <button class="preview-btn zoom-in" id="zoomInBtn"></button>
+                <button class="preview-btn fullscreen" id="fullscreenBtn"></button>
+                <button class="preview-btn close" id="closePreviewBtn"></button>
+            </div>
+
+            <button class="preview-nav prev" id="previewPrevBtn"></button>
+            <button class="preview-nav next" id="previewNextBtn"></button>
+
+            <div class="preview-main">
+                <img src="" alt="产品预览" class="preview-image" id="previewImage">
+            </div>
+
+            <div class="preview-info">
+                <div class="preview-title">电动系统系列产品</div>
+                <div class="preview-description">先进的电动控制系统，智能化操作，稳定可靠，为现代建筑提供完美解决方案</div>
+            </div>
+        </div>
+    </div>
+
+            <footer>
+        <div class="footer-navigation">
+            <!-- 公司信息 -->
+            <div class="footer-nav-section footer-company-info">
+                <h3>关于我们</h3>
+                <p>公司地址：广东省佛山市三水区云东海街道联信南路6号</p>
+                <p>电话：086-0757-87361868</p>
+                <p>邮箱：Sales@kareyclutch.com</p>
+                <p>网址：www.kareyclutch.com</p>
+            </div>
+
+            <!-- 产品中心 -->
+            <div class="footer-nav-section">
+                <h3>产品中心</h3>
+                <ul>
+                    <li><a href="manual-roll.html">手动卷帘系列</a></li>
+                    <li><a href="venetian-blind.html">百叶帘系列</a></li>
+                    <li><a href="roman-blind.html">罗马帘系列</a></li>
+                    <li><a href="motorized-curtain.html">电动开合帘系列</a></li>
+                    <li><a href="motorized-system.html">电动升降及电动卷帘系列</a></li>
+                    <li><a href="aluminum-tube.html">铝管系列</a></li>
+                </ul>
+            </div>
+
+            <!-- 技术研发 -->
+            <div class="footer-nav-section">
+                <h3>技术研发</h3>
+                <ul>
+                    <li><a href="about.html">研发实力</a></li>
+                    <li><a href="facility.html">专利产品</a></li>
+                    <li><a href="timeline.html">技术创新</a></li>
+                    <li><a href="cases.html">质量控制</a></li>
+                </ul>
+            </div>
+
+            <!-- 案例新闻 -->
+            <div class="footer-nav-section">
+                <h3>案例新闻</h3>
+                <ul>
+                    <li><a href="cases.html">案例展示</a></li>
+                    <li><a href="about.html">公司新闻</a></li>
+                    <li><a href="timeline.html">行业动态</a></li>
+                    <li><a href="contact.html">媒体</a></li>
+                </ul>
+            </div>
+
+            <!-- 联系我们 -->
+            <div class="footer-nav-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li><a href="contact.html">联系我们</a></li>
+                    <li><a href="contact.html">咨询</a></li>
+                    <li><a href="contact.html">留言</a></li>
+                </ul>
+            </div>
+
+            <!-- 关注我们 -->
+            <div class="footer-nav-section footer-social">
+                <h3>关注我们</h3>
+                <div class="footer-qr-codes">
+                    <div class="footer-qr-item">
+                        <img src="https://pic1.imgdb.cn/item/688dcc5f58cb8da5c8fd0e3f.jpg" alt="微信公众号">
+                        <span>微信公众号</span>
+                    </div>
+                    <div class="footer-qr-item">
+                        <img src="https://pic1.imgdb.cn/item/688dcc7d58cb8da5c8fd0e5c.jpg" alt="联系我们">
+                        <span>联系我们</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- 联系我们悬浮按钮 -->
+    <a href="contact.html" class="contact-float-btn" data-tooltip="联系我们">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+    </a>
+
+    <script src="global.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 轮播相关元素
+            const carouselTrack = document.getElementById('carouselTrack');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const indicators = document.getElementById('indicators');
+            const slides = document.querySelectorAll('.carousel-slide');
+
+            // 预览相关元素
+            const previewOverlay = document.getElementById('previewOverlay');
+            const previewImage = document.getElementById('previewImage');
+            const previewCounter = document.getElementById('previewCounter');
+            const closePreviewBtn = document.getElementById('closePreviewBtn');
+            const previewPrevBtn = document.getElementById('previewPrevBtn');
+            const previewNextBtn = document.getElementById('previewNextBtn');
+            const zoomInBtn = document.getElementById('zoomInBtn');
+            const zoomOutBtn = document.getElementById('zoomOutBtn');
+            const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+            // 图片数据
+            const images = [
+                'https://pic.imgdd.cc/item/68679277535a7ba5d2a64ded.jpg',
+                'https://pic.imgdd.cc/item/686792c8535a7ba5d2a64e03.jpg',
+                'https://pic.imgdd.cc/item/686792c6535a7ba5d2a64e01.jpg',
+                'https://pic.imgdd.cc/item/686792c5535a7ba5d2a64dff.jpg',
+                'https://pic.imgdd.cc/item/68679277535a7ba5d2a64deb.jpg',
+                'https://pic.imgdd.cc/item/68679277535a7ba5d2a64dec.jpg',
+                'https://pic.imgdd.cc/item/68679276535a7ba5d2a64dea.jpg',
+                'https://pic.imgdd.cc/item/686792c5535a7ba5d2a64e00.jpg'
+            ];
+
+            // 轮播状态
+            let currentSlide = 0;
+            let isTransitioning = false;
+            let autoPlayInterval;
+
+            // 触摸滑动状态
+            let touchStartX = 0;
+            let touchStartY = 0;
+            let touchEndX = 0;
+            let touchEndY = 0;
+            let isTouching = false;
+
+            // 预览状态
+            let currentPreviewIndex = 0;
+            let previewScale = 1;
+            let previewOffsetX = 0;
+            let previewOffsetY = 0;
+            let isDragging = false;
+            let startX, startY;
+            let lastTouchDistance = 0;
+            let lastTouchTime = 0;
+            let initialPinchScale = 1;
+            let initialPinchOffsetX = 0;
+            let initialPinchOffsetY = 0;
+
+            // 初始化轮播
+            function initCarousel() {
+                // 创建指示器
+                images.forEach((_, index) => {
+                    const indicator = document.createElement('div');
+                    indicator.className = `indicator ${index === 0 ? 'active' : ''}`;
+                    indicator.addEventListener('click', () => goToSlide(index));
+                    indicators.appendChild(indicator);
+                });
+
+                // 启动自动播放
+                startAutoPlay();
+
+                // 添加触摸事件监听
+                addTouchListeners();
+            }
+
+            // 自动播放控制
+            function startAutoPlay() {
+                autoPlayInterval = setInterval(() => {
+                    if (!isTransitioning && !isTouching) {
+                        nextSlide();
+                    }
+                }, 5000);
+            }
+
+            function stopAutoPlay() {
+                if (autoPlayInterval) {
+                    clearInterval(autoPlayInterval);
+                }
+            }
+
+            function restartAutoPlay() {
+                stopAutoPlay();
+                setTimeout(startAutoPlay, 3000);
+            }
+
+            // 轮播控制
+            function goToSlide(index) {
+                if (isTransitioning) return;
+                isTransitioning = true;
+
+                currentSlide = index;
+                carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+                // 更新指示器
+                document.querySelectorAll('.indicator').forEach((indicator, i) => {
+                    indicator.classList.toggle('active', i === currentSlide);
+                });
+
+                setTimeout(() => {
+                    isTransitioning = false;
+                }, 500);
+            }
+
+            function nextSlide() {
+                const nextIndex = (currentSlide + 1) % images.length;
+                goToSlide(nextIndex);
+            }
+
+            function prevSlide() {
+                const prevIndex = (currentSlide - 1 + images.length) % images.length;
+                goToSlide(prevIndex);
+            }
+
+            // 添加触摸滑动监听器
+            function addTouchListeners() {
+                const carouselWrapper = document.querySelector('.carousel-wrapper');
+
+                carouselWrapper.addEventListener('touchstart', (e) => {
+                    touchStartX = e.touches[0].clientX;
+                    touchStartY = e.touches[0].clientY;
+                    isTouching = true;
+                    stopAutoPlay();
+                }, { passive: true });
+
+                carouselWrapper.addEventListener('touchmove', (e) => {
+                    if (!isTouching) return;
+                    touchEndX = e.touches[0].clientX;
+                    touchEndY = e.touches[0].clientY;
+                }, { passive: true });
+
+                carouselWrapper.addEventListener('touchend', (e) => {
+                    if (!isTouching) return;
+                    isTouching = false;
+
+                    const deltaX = touchEndX - touchStartX;
+                    const deltaY = touchEndY - touchStartY;
+                    const minSwipeDistance = 50;
+
+                    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > minSwipeDistance) {
+                        if (deltaX > 0) {
+                            prevSlide();
+                        } else {
+                            nextSlide();
+                        }
+                    }
+
+                    restartAutoPlay();
+                }, { passive: true });
+            }
+
+            // 预览功能
+            function openPreview(index) { currentPreviewIndex = index; previewImage.src = images[index]; previewOverlay.classList.add('active'); updatePreviewCounter(); resetZoom(); document.body.style.overflow = 'hidden'; }
+            function closePreview() { previewOverlay.classList.remove('active'); document.body.style.overflow = ''; resetZoom(); }
+            function updatePreviewCounter() { previewCounter.textContent = `${currentPreviewIndex + 1} / ${images.length}`; }
+            function nextPreviewImage() { currentPreviewIndex = (currentPreviewIndex + 1) % images.length; previewImage.src = images[currentPreviewIndex]; updatePreviewCounter(); resetZoom(); }
+            function prevPreviewImage() { currentPreviewIndex = (currentPreviewIndex - 1 + images.length) % images.length; previewImage.src = images[currentPreviewIndex]; updatePreviewCounter(); resetZoom(); }
+            function resetZoom() { previewScale = 1; previewOffsetX = 0; previewOffsetY = 0; updatePreviewTransform(); previewImage.classList.remove('zoomed', 'grabbing'); }
+            function updatePreviewTransform() { previewImage.style.transform = `translate(${previewOffsetX}px, ${previewOffsetY}px) scale(${previewScale})`; }
+            function zoomIn() { if (previewScale < 4) { const oldScale = previewScale; previewScale = Math.min(previewScale + 0.3, 4); const scaleChange = previewScale / oldScale; previewOffsetX *= scaleChange; previewOffsetY *= scaleChange; updatePreviewTransform(); previewImage.classList.add('zoomed'); } }
+            function zoomOut() { if (previewScale > 1) { const oldScale = previewScale; previewScale = Math.max(previewScale - 0.3, 1); const scaleChange = previewScale / oldScale; previewOffsetX *= scaleChange; previewOffsetY *= scaleChange; updatePreviewTransform(); if (previewScale === 1) { previewImage.classList.remove('zoomed'); previewOffsetX = 0; previewOffsetY = 0; updatePreviewTransform(); } } }
+            function toggleFullscreen() { if (!document.fullscreenElement) { previewOverlay.requestFullscreen().catch(err => console.error(`Error: ${err.message}`)); } else { if (document.exitFullscreen) { document.exitFullscreen(); } } }
+
+            function initPreviewListeners() {
+                closePreviewBtn.addEventListener('click', closePreview);
+                previewOverlay.addEventListener('click', function(e) { if (e.target === previewOverlay) closePreview(); });
+                previewPrevBtn.addEventListener('click', prevPreviewImage);
+                previewNextBtn.addEventListener('click', nextPreviewImage);
+                zoomInBtn.addEventListener('click', zoomIn);
+                zoomOutBtn.addEventListener('click', zoomOut);
+                fullscreenBtn.addEventListener('click', toggleFullscreen);
+                document.addEventListener('keydown', function(e) {
+                    if (!previewOverlay.classList.contains('active')) return;
+                    switch(e.key) {
+                        case 'Escape': closePreview(); break;
+                        case 'ArrowLeft': prevPreviewImage(); break;
+                        case 'ArrowRight': nextPreviewImage(); break;
+                        case '+': zoomIn(); break;
+                        case '-': zoomOut(); break;
+                        case 'f': case 'F': toggleFullscreen(); break;
+                    }
+                });
+                previewImage.addEventListener('wheel', function(e) {
+                    if (!previewOverlay.classList.contains('active')) return;
+                    e.preventDefault();
+                    const delta = e.deltaY;
+                    const zoomSpeed = 0.1;
+                    const rect = previewImage.getBoundingClientRect();
+                    const mouseX = e.clientX - rect.left - rect.width / 2;
+                    const mouseY = e.clientY - rect.top - rect.height / 2;
+                    const oldScale = previewScale;
+                    if (delta < 0) { previewScale = Math.min(previewScale + zoomSpeed, 3); } else { previewScale = Math.max(previewScale - zoomSpeed, 1); }
+                    if (previewScale !== oldScale) {
+                        const scaleChange = previewScale / oldScale;
+                        previewOffsetX = previewOffsetX * scaleChange + mouseX * (1 - scaleChange);
+                        previewOffsetY = previewOffsetY * scaleChange + mouseY * (1 - scaleChange);
+                        updatePreviewTransform();
+                        if (previewScale > 1) { previewImage.classList.add('zoomed'); } else { previewImage.classList.remove('zoomed'); previewOffsetX = 0; previewOffsetY = 0; updatePreviewTransform(); }
+                    }
+                }, { passive: false });
+
+                // 拖动图片
+                previewImage.addEventListener('mousedown', function(e) {
+                    if (previewScale > 1) {
+                        isDragging = true;
+                        startX = e.clientX - previewOffsetX;
+                        startY = e.clientY - previewOffsetY;
+                        previewImage.classList.add('grabbing');
+                    }
+                });
+
+                document.addEventListener('mousemove', function(e) {
+                    if (isDragging) {
+                        previewOffsetX = e.clientX - startX;
+                        previewOffsetY = e.clientY - startY;
+                        updatePreviewTransform();
+                    }
+                });
+
+                document.addEventListener('mouseup', function() {
+                    isDragging = false;
+                    previewImage.classList.remove('grabbing');
+                });
+
+                // 触摸拖动和缩放
+                let lastTouchTime = 0;
+                let lastTouchDistance = 0;
+                let initialPinchScale = 1;
+                let initialPinchOffsetX = 0;
+                let initialPinchOffsetY = 0;
+
+                previewImage.addEventListener('touchstart', function(e) {
+                    if (e.touches.length === 1) {
+                        const currentTime = Date.now();
+                        const timeDiff = currentTime - lastTouchTime;
+
+                        if (timeDiff < 300 && timeDiff > 0) {
+                            // 双击缩放
+                            e.preventDefault();
+                            if (previewScale === 1) {
+                                previewScale = 2;
+                                previewImage.classList.add('zoomed');
+
+                                // 以触摸点为中心缩放
+                                const rect = previewImage.getBoundingClientRect();
+                                const touchX = e.touches[0].clientX - rect.left - rect.width / 2;
+                                const touchY = e.touches[0].clientY - rect.top - rect.height / 2;
+                                previewOffsetX = -touchX;
+                                previewOffsetY = -touchY;
+                            } else {
+                                resetZoom();
+                            }
+                            updatePreviewTransform();
+                        } else {
+                            // 单击拖动
+                            if (previewScale > 1) {
+                                isDragging = true;
+                                startX = e.touches[0].clientX - previewOffsetX;
+                                startY = e.touches[0].clientY - previewOffsetY;
+                                previewImage.classList.add('grabbing');
+                            }
+                        }
+                        lastTouchTime = currentTime;
+                    } else if (e.touches.length === 2) {
+                        // 双指缩放
+                        e.preventDefault();
+                        isDragging = false;
+                        previewImage.classList.remove('grabbing');
+
+                        initialPinchScale = previewScale;
+                        initialPinchOffsetX = previewOffsetX;
+                        initialPinchOffsetY = previewOffsetY;
+
+                        const touch1 = e.touches[0];
+                        const touch2 = e.touches[1];
+                        lastTouchDistance = Math.hypot(touch2.clientX - touch1.clientX, touch2.clientY - touch1.clientY);
+
+                        // 计算双指中心点
+                        const centerX = (touch1.clientX + touch2.clientX) / 2;
+                        const centerY = (touch1.clientY + touch2.clientY) / 2;
+                        const rect = previewImage.getBoundingClientRect();
+                        window.pinchCenterX = centerX - rect.left - rect.width / 2;
+                        window.pinchCenterY = centerY - rect.top - rect.height / 2;
+                    }
+                }, { passive: false });
+
+                previewImage.addEventListener('touchmove', function(e) {
+                    if (e.touches.length === 1 && isDragging && previewScale > 1) {
+                        e.preventDefault();
+                        previewOffsetX = e.touches[0].clientX - startX;
+                        previewOffsetY = e.touches[0].clientY - startY;
+                        updatePreviewTransform();
+                    } else if (e.touches.length === 2) {
+                        e.preventDefault();
+                        const touch1 = e.touches[0];
+                        const touch2 = e.touches[1];
+                        const currentDistance = Math.hypot(touch2.clientX - touch1.clientX, touch2.clientY - touch1.clientY);
+
+                        if (lastTouchDistance > 0) {
+                            const scaleFactor = currentDistance / lastTouchDistance;
+                            let newScale = initialPinchScale * scaleFactor;
+
+                            // 限制缩放范围
+                            newScale = Math.max(0.5, Math.min(4, newScale));
+
+                            const oldScale = previewScale;
+                            previewScale = newScale;
+
+                            // 以双指中心点为缩放中心
+                            if (window.pinchCenterX !== undefined && window.pinchCenterY !== undefined) {
+                                const scaleChange = previewScale / oldScale;
+                                previewOffsetX = initialPinchOffsetX * scaleChange + window.pinchCenterX * (1 - scaleChange);
+                                previewOffsetY = initialPinchOffsetY * scaleChange + window.pinchCenterY * (1 - scaleChange);
+                            }
+
+                            if (previewScale > 1) {
+                                previewImage.classList.add('zoomed');
+                            } else {
+                                previewImage.classList.remove('zoomed');
+                                if (previewScale <= 1) {
+                                    previewOffsetX = 0;
+                                    previewOffsetY = 0;
+                                }
+                            }
+
+                            updatePreviewTransform();
+                        }
+                    }
+                }, { passive: false });
+
+                previewImage.addEventListener('touchend', function(e) {
+                    isDragging = false;
+                    previewImage.classList.remove('grabbing');
+
+                    if (e.touches.length === 0) {
+                        window.pinchCenterX = undefined;
+                        window.pinchCenterY = undefined;
+                        lastTouchDistance = 0;
+                    }
+
+                    // 如果缩放比例小于1，自动重置到1
+                    if (previewScale < 1) {
+                        previewScale = 1;
+                        previewOffsetX = 0;
+                        previewOffsetY = 0;
+                        previewImage.classList.remove('zoomed');
+                        updatePreviewTransform();
+                    }
+                }, { passive: true });
+
+                const slides = document.querySelectorAll('.carousel-slide');
+                slides.forEach((slide, index) => { slide.addEventListener('click', () => { openPreview(index); }); });
+            }
+
+            // 初始化
+            initCarousel();
+            initPreviewListeners();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Guangdong Karey Window Decoration Technology Co., Ltd.</title>
+    <meta name="description" content="Guangdong Karey Window Decoration Technology Co., Ltd. provides diversified curtain products, including manual roller blinds, venetian blinds, roman blinds, motorized curtains and other series.">
+    <link rel="stylesheet" href="global.css">
+    <style>
+        /* Banner styles - consistent with manual-roll.html */
+        .banner-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            margin-top: 0;
+            background-color: #000;
+        }
+
+        .banner-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            filter: brightness(0.7);
+            transform: scale(1.02);
+        }
+
+        .banner-container:hover .banner-image {
+            transform: scale(1.05);
+        }
+
+        .banner-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 3.5rem;
+            font-weight: 600;
+            text-align: center;
+            width: 100%;
+            padding: 0 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+            white-space: nowrap;
+        }
+
+        .banner-text::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #fff;
+            margin: 20px auto 0;
+            transform: scaleX(0);
+            animation: lineExpand 0.8s ease 0.4s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -30%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        @keyframes lineExpand {
+            from {
+                transform: scaleX(0);
+            }
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        /* Grid container optimization */
+        .products-section {
+            padding: 40px 5%;
+            background: linear-gradient(to bottom, #f8f8f8, #fff);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Card style optimization */
+        .product-card {
+            position: relative;
+            height: 300px;
+            border-radius: 16px;
+            overflow: hidden;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.4s ease;
+        }
+
+        .product-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.7));
+            opacity: 0.8;
+            transition: opacity 0.4s ease;
+        }
+
+        /* Set background images for each card */
+        .product-card[href="manual-roll_EN.html"]::before { background-image: url('https://pic1.imgdb.cn/item/6836bd7958cb8da5c8147742.jpg'); }
+        .product-card[href="venetian-blind_EN.html"]::before { background-image: url('https://pic1.imgdb.cn/item/6836bdfb58cb8da5c8147da3.png'); }
+        .product-card[href="roman-blind_EN.html"]::before { background-image: url('https://pic1.imgdb.cn/item/6836be8e58cb8da5c81480cc.png'); }
+        .product-card[href="motorized-curtain_EN.html"]::before { background-image: url('https://pic1.imgdb.cn/item/6836bf2158cb8da5c8148417.jpg'); }
+        .product-card[href="motorized-system_EN.html"]::before { background-image: url('https://pic1.imgdb.cn/item/6836bf5758cb8da5c814852d.jpg'); }
+        .product-card[href="aluminum-tube_EN.html"]::before { background-image: url('https://pic1.imgdb.cn/item/6836bfa558cb8da5c814869f.png'); }
+
+        .product-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px;
+            color: #fff;
+            z-index: 1;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+
+        .product-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .product-description {
+            font-size: 0.9em;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+
+        /* Hover effects */
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-card:hover::before {
+            transform: scale(1.1);
+        }
+
+        .product-card:hover::after {
+            opacity: 0.9;
+        }
+
+        .product-card:hover .product-content {
+            transform: translateY(0);
+        }
+
+        .product-card:hover .product-description {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Banner responsive optimization */
+        @media (max-width: 1200px) {
+            .banner-container {
+                height: 350px;
+            }
+
+            .banner-text {
+                font-size: 3rem;
+            }
+
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .banner-container {
+                height: 250px;
+            }
+
+            .banner-text {
+                font-size: 2.2rem;
+            }
+
+            .banner-text::after {
+                width: 60px;
+                height: 3px;
+                margin: 15px auto 0;
+            }
+
+            .grid-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 15px;
+            }
+
+            .product-card {
+                height: 250px;
+            }
+
+            .product-content {
+                padding: 20px;
+            }
+
+            .product-title {
+                font-size: 1.3em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .banner-container {
+                height: 200px;
+            }
+
+            .banner-text {
+                font-size: 1.8rem;
+            }
+
+            .banner-text::after {
+                width: 50px;
+                margin: 10px auto 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <img src="https://pic1.imgdb.cn/item/6881f8e858cb8da5c8d57eac.png" alt="Company logo" class="logo">
+            <h1 class="company-name">Karey Clutch</h1>
+        </div>
+
+        <div class="header-right">
+            <!-- Language selector -->
+            <div class="language-selector">
+                <div class="language-toggle">
+                    <svg class="language-icon" viewBox="0 0 24 24">
+                        <path d="M12.87,15.07L10.33,12.56L10.36,12.53C12.1,10.59 13.34,8.36 14.07,6H17V4H10V2H8V4H1V6H12.17C11.5,7.92 10.44,9.75 9,11.35C8.07,10.32 7.3,9.19 6.69,8H4.69C5.42,9.63 6.42,11.17 7.67,12.56L2.58,17.58L4,19L9,14L12.11,17.11L12.87,15.07ZM18.5,10H16.5L12,22H14L15.12,19H19.87L21,22H23L18.5,10ZM15.88,17L17.5,12.67L19.12,17H15.88Z"/>
+                    </svg>
+                    <span>English</span>
+                </div>
+                <div class="language-dropdown">
+                    <a href="products.html" class="language-option">
+                        <img src="https://flagcdn.com/w40/cn.png" alt="中文" class="flag-icon">
+                        <span>中文</span>
+                    </a>
+                    <a href="products_EN.html" class="language-option active">
+                        <img src="https://flagcdn.com/w40/us.png" alt="English" class="flag-icon">
+                        <span>English</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <nav class="nav-links">
+                <a href="index_EN.html">Home</a>
+
+                <div class="nav-item">
+                    <a href="products_EN.html" class="dropdown-trigger">Products ▼</a>
+                    <div class="dropdown-content">
+                        <a href="manual-roll_EN.html">Manual Roller Blind Series</a>
+                        <a href="venetian-blind_EN.html">Venetian Blind Series</a>
+                        <a href="roman-blind_EN.html">Roman Blind Series</a>
+                        <a href="motorized-curtain_EN.html">Motorized Curtain Series</a>
+                        <a href="motorized-system_EN.html">Motorized Lifting & Roller Series</a>
+                        <a href="aluminum-tube_EN.html">Aluminum Tube Series</a>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="about_EN.html" class="dropdown-trigger">About Us ▼</a>
+                    <div class="dropdown-content">
+                        <a href="about_EN.html">Company Profile</a>
+                        <a href="timeline_EN.html">Timeline</a>
+                        <a href="facility_EN.html">Manufacturing Facility</a>
+                        <a href="cases_EN.html">Case Studies</a>
+                    </div>
+                </div>
+
+                <a href="contact_EN.html">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="banner-container">
+        <img src="https://pic1.imgdb.cn/item/683019f458cb8da5c809cbd4.jpg" alt="Products banner" class="banner-image">
+        <h1 class="banner-text">Products</h1>
+    </div>
+
+    <section class="products-section">
+        <div class="grid-container">
+            <a href="manual-roll_EN.html" class="product-card">
+                <div class="product-content">
+                    <div class="product-title">Manual Roller Blind Series</div>
+                    <div class="product-description">Classic and practical manual roller blind system, easy to operate and reliable performance</div>
+                </div>
+            </a>
+            <a href="venetian-blind_EN.html" class="product-card">
+                <div class="product-content">
+                    <div class="product-title">Venetian Blind Series</div>
+                    <div class="product-description">Flexibly adjust lighting angles to create ideal indoor light environment</div>
+                </div>
+            </a>
+            <a href="roman-blind_EN.html" class="product-card">
+                <div class="product-content">
+                    <div class="product-title">Roman Blind Series</div>
+                    <div class="product-description">Elegant pleated design adds unique artistic atmosphere to the space</div>
+                </div>
+            </a>
+            <a href="motorized-curtain_EN.html" class="product-card">
+                <div class="product-content">
+                    <div class="product-title">Motorized Curtain Series</div>
+                    <div class="product-description">Intelligent control for convenient operation experience</div>
+                </div>
+            </a>
+            <a href="motorized-system_EN.html" class="product-card">
+                <div class="product-content">
+                    <div class="product-title">Motorized Lifting & Roller Series</div>
+                    <div class="product-description">Advanced motorized control system to meet diverse needs</div>
+                </div>
+            </a>
+            <a href="aluminum-tube_EN.html" class="product-card">
+                <div class="product-content">
+                    <div class="product-title">Aluminum Tube Series</div>
+                    <div class="product-description">High-quality aluminum alloy material, sturdy and durable</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+            <footer>
+        <div class="footer-navigation">
+            <!-- Company Information -->
+            <div class="footer-nav-section footer-company-info">
+                <h3>About Us</h3>
+                <p>Company Address: No. 6 Lianxin South Road, Yundonghai Street, Sanshui District, Foshan City, Guangdong Province</p>
+                <p>Phone: 086-0757-87361868</p>
+                <p>Email: Sales@kareyclutch.com</p>
+                <p>Website: www.kareyclutch.com</p>
+            </div>
+
+            <!-- Products -->
+            <div class="footer-nav-section">
+                <h3>Products</h3>
+                <ul>
+                    <li><a href="manual-roll_EN.html">Manual Roller Blind Series</a></li>
+                    <li><a href="venetian-blind_EN.html">Venetian Blind Series</a></li>
+                    <li><a href="roman-blind_EN.html">Roman Blind Series</a></li>
+                    <li><a href="motorized-curtain_EN.html">Motorized Curtain Series</a></li>
+                    <li><a href="motorized-system_EN.html">Motorized Lifting & Roller Series</a></li>
+                    <li><a href="aluminum-tube_EN.html">Aluminum Tube Series</a></li>
+                </ul>
+            </div>
+
+            <!-- Technology & R&D -->
+            <div class="footer-nav-section">
+                <h3>Technology & R&D</h3>
+                <ul>
+                    <li><a href="about_EN.html">R&D Capabilities</a></li>
+                    <li><a href="facility_EN.html">Patent Products</a></li>
+                    <li><a href="timeline_EN.html">Technical Innovation</a></li>
+                    <li><a href="cases_EN.html">Quality Control</a></li>
+                </ul>
+            </div>
+
+            <!-- News & Cases -->
+            <div class="footer-nav-section">
+                <h3>News & Cases</h3>
+                <ul>
+                    <li><a href="cases_EN.html">Case Studies</a></li>
+                    <li><a href="about_EN.html">Company News</a></li>
+                    <li><a href="timeline_EN.html">Industry News</a></li>
+                    <li><a href="contact_EN.html">Media</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Us -->
+            <div class="footer-nav-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><a href="contact_EN.html">Contact Us</a></li>
+                    <li><a href="contact_EN.html">Inquiry</a></li>
+                    <li><a href="contact_EN.html">Message</a></li>
+                </ul>
+            </div>
+
+            <!-- Follow Us -->
+            <div class="footer-nav-section footer-social">
+                <h3>Follow Us</h3>
+                <div class="footer-qr-codes">
+                    <div class="footer-qr-item">
+                        <img src="https://pic1.imgdb.cn/item/688dcc5f58cb8da5c8fd0e3f.jpg" alt="WeChat Official Account">
+                        <span>WeChat Official</span>
+                    </div>
+                    <div class="footer-qr-item">
+                        <img src="https://pic1.imgdb.cn/item/688dcc7d58cb8da5c8fd0e5c.jpg" alt="Contact Us">
+                        <span>Contact Us</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- Contact us floating button -->
+    <a href="contact_EN.html" class="contact-float-btn" data-tooltip="Contact Us">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+    </a>
+
+    <script src="global.js"></script>
+</body>
+</html>

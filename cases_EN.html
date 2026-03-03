@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Studies - Guangdong Karey Window Decoration Technology Co., Ltd.</title>
+    <meta name="description" content="Case studies of Guangdong Karey Window Decoration Technology Co., Ltd., showcasing practical applications of various curtain products and customer projects.">
+    <link rel="stylesheet" href="global.css">
+    <style>
+
+        /* Professional case display styles */
+        .cases-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            background: #f8f9fa;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            color: #2c5f8d;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #2c5f8d, #4a90e2);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2em;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Case grid layout */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .case-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .case-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .case-image-container {
+            position: relative;
+            overflow: hidden;
+            height: 280px;
+        }
+
+        .case-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.6s ease;
+        }
+
+        .case-card:hover .case-image {
+            transform: scale(1.08);
+        }
+
+        .case-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .case-card:hover .case-overlay {
+            opacity: 1;
+        }
+
+        .case-category {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(44, 95, 141, 0.9);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .case-info {
+            padding: 30px;
+        }
+
+        .case-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #2c5f8d;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .case-description {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 1em;
+        }
+
+        .case-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .case-location {
+            display: flex;
+            align-items: center;
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        .case-location::before {
+            content: '📍';
+            margin-right: 8px;
+        }
+
+        .case-date {
+            color: #2c5f8d;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        /* Professional image viewer */
+        .image-viewer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .image-viewer.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .viewer-container {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .viewer-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .close-viewer {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-size: 18px;
+        }
+
+        .close-viewer:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.1);
+        }
+
+        .close-viewer::before,
+        .close-viewer::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 2px;
+            background: white;
+            border-radius: 1px;
+        }
+
+        .close-viewer::before {
+            transform: rotate(45deg);
+        }
+
+        .close-viewer::after {
+            transform: rotate(-45deg);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .banner-container {
+                height: 250px;
+                margin-bottom: 40px;
+            }
+
+            .banner-text {
+                font-size: 2.2em;
+                letter-spacing: 2px;
+                padding: 0 20px;
+            }
+
+            .cases-container {
+                padding: 40px 15px;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            .section-subtitle {
+                font-size: 1em;
+            }
+
+            .cases-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .case-card {
+                border-radius: 12px;
+            }
+
+            .case-image-container {
+                height: 220px;
+            }
+
+            .case-info {
+                padding: 25px;
+            }
+
+            .case-title {
+                font-size: 1.2em;
+            }
+
+            .case-description {
+                font-size: 0.95em;
+            }
+
+            .close-viewer {
+                top: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .banner-container {
+                height: 200px;
+            }
+
+            .banner-text {
+                font-size: 1.8em;
+                letter-spacing: 1px;
+            }
+
+            .cases-container {
+                padding: 30px 10px;
+            }
+
+            .section-header {
+                margin-bottom: 40px;
+            }
+
+            .section-title {
+                font-size: 1.8em;
+            }
+
+            .cases-grid {
+                gap: 25px;
+            }
+
+            .case-image-container {
+                height: 200px;
+            }
+
+            .case-info {
+                padding: 20px;
+            }
+
+            .case-details {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <img src="https://pic1.imgdb.cn/item/6881f8e858cb8da5c8d57eac.png" alt="Company logo" class="logo">
+            <h1 class="company-name">Karey Clutch</h1>
+        </div>
+
+        <div class="header-right">
+            <!-- Language selector -->
+            <div class="language-selector">
+                <div class="language-toggle">
+                    <svg class="language-icon" viewBox="0 0 24 24">
+                        <path d="M12.87,15.07L10.33,12.56L10.36,12.53C12.1,10.59 13.34,8.36 14.07,6H17V4H10V2H8V4H1V6H12.17C11.5,7.92 10.44,9.75 9,11.35C8.07,10.32 7.3,9.19 6.69,8H4.69C5.42,9.63 6.42,11.17 7.67,12.56L2.58,17.58L4,19L9,14L12.11,17.11L12.87,15.07ZM18.5,10H16.5L12,22H14L15.12,19H19.87L21,22H23L18.5,10ZM15.88,17L17.5,12.67L19.12,17H15.88Z"/>
+                    </svg>
+                    <span>English</span>
+                </div>
+                <div class="language-dropdown">
+                    <a href="cases.html" class="language-option">
+                        <img src="https://flagcdn.com/w40/cn.png" alt="中文" class="flag-icon">
+                        <span>中文</span>
+                    </a>
+                    <a href="cases_EN.html" class="language-option active">
+                        <img src="https://flagcdn.com/w40/us.png" alt="English" class="flag-icon">
+                        <span>English</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <nav class="nav-links">
+                <a href="index_EN.html">Home</a>
+
+                <div class="nav-item">
+                    <a href="products_EN.html" class="dropdown-trigger">Products ▼</a>
+                    <div class="dropdown-content">
+                        <a href="manual-roll_EN.html">Manual Roller Blind Series</a>
+                        <a href="venetian-blind_EN.html">Venetian Blind Series</a>
+                        <a href="roman-blind_EN.html">Roman Blind Series</a>
+                        <a href="motorized-curtain_EN.html">Motorized Curtain Series</a>
+                        <a href="motorized-system_EN.html">Motorized Lifting & Roller Series</a>
+                        <a href="aluminum-tube_EN.html">Aluminum Tube Series</a>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="about_EN.html" class="dropdown-trigger">About Us ▼</a>
+                    <div class="dropdown-content">
+                        <a href="about_EN.html">Company Profile</a>
+                        <a href="timeline_EN.html">Timeline</a>
+                        <a href="facility_EN.html">Manufacturing Facility</a>
+                        <a href="cases_EN.html">Case Studies</a>
+                    </div>
+                </div>
+
+                <a href="contact_EN.html">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="banner-container">
+        <img src="https://pic1.imgdb.cn/item/683019f458cb8da5c809cbd4.jpg" alt="Case studies banner" class="banner-image">
+        <h1 class="banner-text">Case Studies</h1>
+    </div>
+
+    <nav class="sub-nav">
+        <a href="about_EN.html">Company Profile</a>
+        <a href="timeline_EN.html">Timeline</a>
+        <a href="facility_EN.html">Manufacturing Facility</a>
+        <a href="cases_EN.html">Case Studies</a>
+    </nav>
+
+    <div class="cases-container">
+        <div class="section-header">
+            <h2 class="section-title">Premium Case Studies</h2>
+            <p class="section-subtitle">We provide professional window decoration solutions for numerous well-known enterprises and projects, winning customer trust with excellent quality and service</p>
+        </div>
+
+        <div class="cases-grid">
+            <div class="case-card">
+                <div class="case-image-container">
+                    <img src="https://pic1.imgdb.cn/item/6835c75458cb8da5c812c976.png" alt="Beijing Daxing International Airport" class="case-image">
+                    <div class="case-overlay"></div>
+                    <div class="case-category">Airport Project</div>
+                </div>
+                <div class="case-info">
+                    <h3 class="case-title">Beijing Daxing International Airport</h3>
+                    <p class="case-description">Provided high-quality venetian blind systems for Beijing Daxing International Airport, meeting the strict requirements of large public buildings and achieving perfect light control and aesthetic effects.</p>
+                    <div class="case-details">
+                        <div class="case-location">Beijing</div>
+                        <div class="case-date">2019</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-image-container">
+                    <img src="https://pic1.imgdb.cn/item/6835c72d58cb8da5c812c94c.png" alt="Poly Real Estate Project" class="case-image">
+                    <div class="case-overlay"></div>
+                    <div class="case-category">Manufacturing plant</div>
+                </div>
+                <div class="case-info">
+                    <h3 class="case-title">Beijing Xiaomi Auto Car Factory</h3>
+                    <p class="case-description">Provide a variety of customized window decoration products for the Beijing Xiaomi Auto Factory to meet the demands of high-quality manufacturing workshops.</p>
+                    <div class="case-details">
+                        <div class="case-location">Beijing</div>
+                        <div class="case-date">2023</div>
+                    </div>
+                </div>
+            </div>
+            <div class="case-card">
+                <div class="case-image-container">
+                    <img src="https://pic1.imgdb.cn/item/6835c72d58cb8da5c812c94d.png" alt="Huawei Songshan Lake Campus" class="case-image">
+                    <div class="case-overlay"></div>
+                    <div class="case-category">Technology Park</div>
+                </div>
+                <div class="case-info">
+                    <h3 class="case-title">Huawei Songshan Lake Tuanpowa Campus</h3>
+                    <p class="case-description">Provided various products including motorized roller blinds, motorized steel wire roller blinds, and manual roller blinds for Huawei Songshan Lake Campus, meeting the functional needs of different areas.</p>
+                    <div class="case-details">
+                        <div class="case-location">Dongguan</div>
+                        <div class="case-date">2021</div>
+                    </div>
+                </div>
+            </div>
+            <div class="case-card">
+                <div class="case-image-container">
+                    <img src="https://pic1.imgdb.cn/item/6835c72d58cb8da5c812c94b.png" alt="Xinghe Bay Headquarters" class="case-image">
+                    <div class="case-overlay"></div>
+                    <div class="case-category">Commercial Real Estate</div>
+                </div>
+                <div class="case-info">
+                    <h3 class="case-title">Xinghe Bay Group Headquarters</h3>
+                    <p class="case-description">Provided roller blind and roman blind systems for Xinghe Bay Group headquarters building, creating a modern office environment that reflects the company's professional image and taste.</p>
+                    <div class="case-details">
+                        <div class="case-location">Guangzhou</div>
+                        <div class="case-date">2020</div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="case-card">
+                <div class="case-image-container">
+                    <img src="https://pic1.imgdb.cn/item/6835c72e58cb8da5c812c94f.png" alt="Vanke Headquarters" class="case-image">
+                    <div class="case-overlay"></div>
+                    <div class="case-category">Corporate Headquarters</div>
+                </div>
+                <div class="case-info">
+                    <h3 class="case-title">Vipshop's global headquarters building</h3>
+                    <p class="case-description">We provide a complete set of window decoration solutions for Vipshop's global headquarters building, including electric roller blinds, electric honeycomb blinds, electric Shangri-La blinds, electric windproof roller blinds, etc., to enhance the quality of the office environment.</p>
+                    <div class="case-details">
+                        <div class="case-location">Guangzhou</div>
+                        <div class="case-date">2022</div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="case-card">
+                <div class="case-image-container">
+                    <img src="https://pic1.imgdb.cn/item/6835c72d58cb8da5c812c94a.png" alt="Country Garden Project" class="case-image">
+                    <div class="case-overlay"></div>
+                    <div class="case-category">Real Estate Project</div>
+                </div>
+                <div class="case-info">
+                    <h3 class="case-title">Xiangyu Headquarters</h3>
+                    <p class="case-description">Provide large-scale window decoration systems for the headquarters of Xiangyu in Xiamen, achieving a perfect combination of functionality and aesthetics in commercial Spaces.</p>
+                    <div class="case-details">
+                        <div class="case-location">Xiamen</div>
+                        <div class="case-date">2023</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Professional image viewer -->
+    <div class="image-viewer" id="imageViewer">
+        <div class="viewer-container">
+            <img src="" alt="Case details" class="viewer-image" id="viewerImage">
+            <div class="close-viewer" id="closeViewer"></div>
+        </div>
+    </div>
+
+            <footer>
+        <div class="footer-navigation">
+            <!-- Company Information -->
+            <div class="footer-nav-section footer-company-info">
+                <h3>About Us</h3>
+                <p>Company Address: No. 6 Lianxin South Road, Yundonghai Street, Sanshui District, Foshan City, Guangdong Province</p>
+                <p>Phone: 086-0757-87361868</p>
+                <p>Email: Sales@kareyclutch.com</p>
+                <p>Website: www.kareyclutch.com</p>
+            </div>
+
+            <!-- Products -->
+            <div class="footer-nav-section">
+                <h3>Products</h3>
+                <ul>
+                    <li><a href="manual-roll_EN.html">Manual Roller Blind Series</a></li>
+                    <li><a href="venetian-blind_EN.html">Venetian Blind Series</a></li>
+                    <li><a href="roman-blind_EN.html">Roman Blind Series</a></li>
+                    <li><a href="motorized-curtain_EN.html">Motorized Curtain Series</a></li>
+                    <li><a href="motorized-system_EN.html">Motorized Lifting & Roller Series</a></li>
+                    <li><a href="aluminum-tube_EN.html">Aluminum Tube Series</a></li>
+                </ul>
+            </div>
+
+            <!-- Technology & R&D -->
+            <div class="footer-nav-section">
+                <h3>Technology & R&D</h3>
+                <ul>
+                    <li><a href="about_EN.html">R&D Capabilities</a></li>
+                    <li><a href="facility_EN.html">Patent Products</a></li>
+                    <li><a href="timeline_EN.html">Technical Innovation</a></li>
+                    <li><a href="cases_EN.html">Quality Control</a></li>
+                </ul>
+            </div>
+
+            <!-- News & Cases -->
+            <div class="footer-nav-section">
+                <h3>News & Cases</h3>
+                <ul>
+                    <li><a href="cases_EN.html">Case Studies</a></li>
+                    <li><a href="about_EN.html">Company News</a></li>
+                    <li><a href="timeline_EN.html">Industry News</a></li>
+                    <li><a href="contact_EN.html">Media</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Us -->
+            <div class="footer-nav-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><a href="contact_EN.html">Contact Us</a></li>
+                    <li><a href="contact_EN.html">Inquiry</a></li>
+                    <li><a href="contact_EN.html">Message</a></li>
+                </ul>
+            </div>
+
+            <!-- Follow Us -->
+<div class="footer-nav-section footer-social">
+                <h3>Follow Us</h3>
+                <div class="footer-qr-codes">
+                    <div class="footer-qr-item">
+                        <img src="https://pic1.imgdb.cn/item/688dcc5f58cb8da5c8fd0e3f.jpg" alt="WeChat Official Account">
+                        <span>WeChat Official</span>
+                    </div>
+                    <div class="footer-qr-item">
+                        <img src="https://pic1.imgdb.cn/item/688dcc7d58cb8da5c8fd0e5c.jpg" alt="Contact Us">
+                        <span>Contact Us</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- Contact us floating button -->
+    <a href="contact_EN.html" class="contact-float-btn" data-tooltip="Contact Us">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+    </a>
+
+    <script src="global.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const imageViewer = document.getElementById('imageViewer');
+            const viewerImage = document.getElementById('viewerImage');
+            const closeViewer = document.getElementById('closeViewer');
+            const caseImages = document.querySelectorAll('.case-image');
+
+            // Image click event
+            caseImages.forEach(image => {
+                image.addEventListener('click', function() {
+                    viewerImage.src = this.src;
+                    imageViewer.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            // Close viewer
+            function closeImageViewer() {
+                imageViewer.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            closeViewer.addEventListener('click', closeImageViewer);
+
+            imageViewer.addEventListener('click', function(e) {
+                if (e.target === imageViewer) {
+                    closeImageViewer();
+                }
+            });
+
+            // ESC key to close
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && imageViewer.classList.contains('active')) {
+                    closeImageViewer();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
